@@ -1,8 +1,10 @@
 "use client";
 
-import { createContext, useContext, useMemo, useReducer, type ReactNode } from "react";
+import { createContext, useContext, useMemo, useReducer, useState, type ReactNode } from "react";
 
 import type { MembreClub } from "@/lib/fimio/lecture";
+import type { TypeProduit } from "@/lib/vente/suggestions";
+import type { Catalogue } from "@/lib/zelty/lecture";
 
 import { somme } from "./format";
 
@@ -34,13 +36,20 @@ export type FinCommande = {
 };
 
 /** Le membre du Club retrouvé dans FIMIO pour cette commande, s'il y en a un. */
-type Etat = { lignes: LignePanier[]; membre: MembreClub | null; fin: FinCommande | null };
+type Etat = {
+  lignes: LignePanier[];
+  membre: MembreClub | null;
+  fin: FinCommande | null;
+  /** Suggestions refusées (« Non merci ») : plus proposées pendant cette commande. */
+  refuses: TypeProduit[];
+};
 
 type Action =
   | { type: "ajouter"; ligne: Omit<LignePanier, "cle" | "quantite">; quantite: number }
   | { type: "quantite"; cle: string; quantite: number }
   | { type: "membre"; membre: MembreClub | null }
   | { type: "terminer"; fin: FinCommande }
+  | { type: "refuser"; produit: TypeProduit }
   | { type: "vider" };
 
 export const cleLigne = (platId: string, choix: ChoixPanier[]) =>
@@ -70,10 +79,12 @@ function reducteur(etat: Etat, action: Action): Etat {
       return { ...etat, membre: action.membre };
     case "vider":
       // Client suivant : ni panier ni carte du Club.
-      return { lignes: [], membre: null, fin: null };
+      return { lignes: [], membre: null, fin: null, refuses: [] };
     case "terminer":
       // Le panier est vidé tout de suite : l'écran de fin garde seulement le résumé.
-      return { lignes: [], membre: null, fin: action.fin };
+      return { lignes: [], membre: null, fin: action.fin, refuses: [] };
+    case "refuser":
+      return etat.refuses.includes(action.produit) ? etat : { ...etat, refuses: [...etat.refuses, action.produit] };
   }
 }
 
@@ -86,6 +97,11 @@ type Panier = {
   membre: MembreClub | null;
   choisirMembre: (membre: MembreClub | null) => void;
   fin: FinCommande | null;
+  refuses: ReadonlySet<TypeProduit>;
+  refuser: (produit: TypeProduit) => void;
+  /** La carte vue sur l'écran Carte, pour les suggestions du panier. */
+  catalogue: Catalogue | null;
+  retenirCatalogue: (c: Catalogue) => void;
   terminer: (fin: Omit<FinCommande, "total" | "nbArticles" | "membre">) => void;
   vider: () => void;
 };
@@ -93,7 +109,8 @@ type Panier = {
 const PanierContexte = createContext<Panier | null>(null);
 
 export function PanierProvider({ children }: { children: ReactNode }) {
-  const [etat, envoyer] = useReducer(reducteur, { lignes: [], membre: null, fin: null });
+  const [etat, envoyer] = useReducer(reducteur, { lignes: [], membre: null, fin: null, refuses: [] });
+  const [catalogue, retenirCatalogue] = useState<Catalogue | null>(null);
   const valeur = useMemo<Panier>(
     () => ({
       lignes: etat.lignes,
@@ -104,6 +121,10 @@ export function PanierProvider({ children }: { children: ReactNode }) {
       membre: etat.membre,
       choisirMembre: (membre) => envoyer({ type: "membre", membre }),
       fin: etat.fin,
+      refuses: new Set(etat.refuses),
+      refuser: (produit) => envoyer({ type: "refuser", produit }),
+      catalogue,
+      retenirCatalogue,
       terminer: (fin) => {
         const nbArticles = etat.lignes.reduce((n, l) => n + l.quantite, 0);
         const total = somme(etat.lignes.map((l) => prixUnitaire(l) * l.quantite));
@@ -111,7 +132,7 @@ export function PanierProvider({ children }: { children: ReactNode }) {
       },
       vider: () => envoyer({ type: "vider" }),
     }),
-    [etat],
+    [etat, catalogue],
   );
   return <PanierContexte.Provider value={valeur}>{children}</PanierContexte.Provider>;
 }

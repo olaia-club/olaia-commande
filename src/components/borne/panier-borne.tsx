@@ -9,11 +9,20 @@ import { Entete } from "@/components/borne/entete";
 import { articles, prix, prixEuro } from "@/components/borne/format";
 import { prixUnitaire, usePanier, type ModeCommande } from "@/components/borne/panier-context";
 import { PhotoPlat } from "@/components/borne/photo-plat";
+import { PetitPlus } from "@/components/borne/suggestions";
+import { suggestionsPanier } from "@/lib/vente/suggestions";
 
 export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
   const panier = usePanier();
   const router = useRouter();
   const [mode, setMode] = useState<ModeCommande | null>(null);
+  const petitPlus = panier.catalogue
+    ? suggestionsPanier(
+        panier.catalogue,
+        panier.lignes.map((l) => l.platId),
+        panier.refuses,
+      )
+    : null;
 
   if (!panier.nbArticles) {
     return (
@@ -81,6 +90,15 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
                 <span className="w-24 text-right text-xl font-semibold">{prix(prixUnitaire(l) * l.quantite)}</span>
               </li>
             ))}
+            {petitPlus && (
+              <li className="pt-4">
+                <PetitPlus
+                  proposition={petitPlus}
+                  ajouter={(p) => panier.ajouter({ platId: p.id, nom: p.nom, photo: p.photo, prixBase: p.prix, choix: [] }, 1)}
+                  nonMerci={() => panier.refuser(petitPlus.type)}
+                />
+              </li>
+            )}
           </ul>
         </section>
 
