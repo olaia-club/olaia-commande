@@ -67,4 +67,4 @@ src/lib/supabase/     clients Supabase (navigateur, serveur, admin)
 
 ## L'appli client
 
-L'appli que les clients installent sur leur téléphone (App Store, Play Store) vit dans [`appli/`](appli/README.md) : carte du café, Club Olaía (connexion par SMS, points, récompenses) relié à FIMIO. Projet Expo à part, ignoré par le build Next.js.
+L'appli que les clients installent sur leur téléphone (App Store, Play Store) vit dans [`appli/`](appli/README.md) : carte du café, Club Olaía (connexion par SMS, points, récompenses) relié à FIMIO. Projet Expo à part, ignoré par le build Next.js. Sa version web est servie sous `/appli`.
