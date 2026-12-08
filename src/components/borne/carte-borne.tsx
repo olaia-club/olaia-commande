@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { suggestionsApresAjout, type Proposition } from "@/lib/vente/suggestions";
 
 import type { Catalogue, Plat } from "@/lib/zelty/lecture";
 
@@ -9,6 +11,7 @@ import { FicheProduit } from "./fiche-produit";
 import { articles, prix, prixEuro } from "./format";
 import { prixUnitaire, usePanier } from "./panier-context";
 import { PhotoPlat } from "./photo-plat";
+import { AvecCa } from "./suggestions";
 
 /** La carte de la borne : catégories, plats et commande en cours. */
 export function CarteBorne({ catalogue, exemple = false }: { catalogue: Catalogue; exemple?: boolean }) {
@@ -16,7 +19,13 @@ export function CarteBorne({ catalogue, exemple = false }: { catalogue: Catalogu
   const panier = usePanier();
   const [ouvert, setOuvert] = useState<{ plat: Plat; categorie: string } | null>(null);
   const [active, setActive] = useState<string | null>(categories[0]?.id ?? null);
+  const [avecCa, setAvecCa] = useState<Proposition | null>(null);
+  const fermerAvecCa = useCallback(() => setAvecCa(null), []);
   const zone = useRef<HTMLDivElement>(null);
+
+  // Le panier garde la carte, pour la dernière suggestion avant de valider.
+  const { retenirCatalogue } = panier;
+  useEffect(() => retenirCatalogue(catalogue), [catalogue, retenirCatalogue]);
   const sections = useRef(new Map<string, HTMLElement>());
 
   // La catégorie surlignée suit le défilement (la dernière quand on est tout en bas).
@@ -42,12 +51,19 @@ export function CarteBorne({ catalogue, exemple = false }: { catalogue: Catalogu
 
   const groupesDe = (p: Plat) => p.options.map((id) => options[id]).filter(Boolean);
 
+  /** Après un ajout depuis la carte : « Avec ça ? », si quelque chose va avec. */
+  const proposer = (p: Plat) => {
+    const ids = [...new Set([...panier.lignes.map((l) => l.platId), p.id])];
+    setAvecCa(suggestionsApresAjout(catalogue, p, ids, panier.refuses));
+  };
+
   const ajouterDirect = (p: Plat, categorie: string) => {
     if (groupesDe(p).some((g) => g.min > 0)) {
       setOuvert({ plat: p, categorie });
       return;
     }
     panier.ajouter({ platId: p.id, nom: p.nom, photo: p.photo, prixBase: p.prix, choix: [] }, 1);
+    proposer(p);
   };
 
   return (
@@ -160,8 +176,23 @@ export function CarteBorne({ catalogue, exemple = false }: { catalogue: Catalogu
           onFermer={() => setOuvert(null)}
           onAjouter={(choix, quantite) => {
             panier.ajouter({ platId: ouvert.plat.id, nom: ouvert.plat.nom, photo: ouvert.plat.photo, prixBase: ouvert.plat.prix, choix }, quantite);
+            proposer(ouvert.plat);
             setOuvert(null);
           }}
+        />
+      )}
+
+      {avecCa && !ouvert && (
+        <AvecCa
+          key={avecCa.plats.map((p) => p.id).join()}
+          proposition={avecCa}
+          // Un produit suggéré s'ajoute tel quel, sans relancer de suggestion.
+          ajouter={(p) => panier.ajouter({ platId: p.id, nom: p.nom, photo: p.photo, prixBase: p.prix, choix: [] }, 1)}
+          nonMerci={() => {
+            panier.refuser(avecCa.type);
+            setAvecCa(null);
+          }}
+          fermer={fermerAvecCa}
         />
       )}
     </div>

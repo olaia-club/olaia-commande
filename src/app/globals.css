@@ -50,8 +50,19 @@
 .borne-derive {
   animation: borne-derive 18s ease-in-out infinite alternate;
 }
+/* « Avec ça ? » : la bande monte depuis le bas. */
+@keyframes borne-monte {
+  from {
+    transform: translate3d(0, 24px, 0);
+    opacity: 0;
+  }
+}
+.borne-monte {
+  animation: borne-monte 220ms ease-out;
+}
 @media (prefers-reduced-motion: reduce) {
-  .borne-derive {
+  .borne-derive,
+  .borne-monte {
     animation: none;
   }
 }
