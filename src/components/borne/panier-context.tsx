@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useReducer, useState, type ReactNode } from "react";
 
+import { sonAjout, sonCommande } from "@/lib/sons";
 import type { MembreClub } from "@/lib/fimio/lecture";
 import type { TypeProduit } from "@/lib/vente/suggestions";
 import type { Catalogue } from "@/lib/zelty/lecture";
@@ -116,7 +117,10 @@ export function PanierProvider({ children }: { children: ReactNode }) {
       lignes: etat.lignes,
       nbArticles: etat.lignes.reduce((n, l) => n + l.quantite, 0),
       total: somme(etat.lignes.map((l) => prixUnitaire(l) * l.quantite)),
-      ajouter: (ligne, quantite) => envoyer({ type: "ajouter", ligne, quantite }),
+      ajouter: (ligne, quantite) => {
+        sonAjout();
+        envoyer({ type: "ajouter", ligne, quantite });
+      },
       changerQuantite: (cle, quantite) => envoyer({ type: "quantite", cle, quantite }),
       membre: etat.membre,
       choisirMembre: (membre) => envoyer({ type: "membre", membre }),
@@ -128,6 +132,7 @@ export function PanierProvider({ children }: { children: ReactNode }) {
       terminer: (fin) => {
         const nbArticles = etat.lignes.reduce((n, l) => n + l.quantite, 0);
         const total = somme(etat.lignes.map((l) => prixUnitaire(l) * l.quantite));
+        sonCommande();
         envoyer({ type: "terminer", fin: { ...fin, total, nbArticles, membre: etat.membre } });
       },
       vider: () => envoyer({ type: "vider" }),
