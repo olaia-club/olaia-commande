@@ -140,16 +140,43 @@ export function CarteBorne({ catalogue, exemple = false }: { catalogue: Catalogu
         <p className="mt-1 text-sm font-semibold tracking-wide text-marron-doux">{panier.nbArticles ? articles(panier.nbArticles) : "Vide pour l'instant"}</p>
         <ul className="mt-4 min-h-0 flex-1 divide-y divide-trait overflow-y-auto overscroll-contain">
           {panier.lignes.map((l) => (
-            <li key={l.cle} className="flex items-center gap-3 py-3">
-              <PhotoPlat src={l.photo} alt="" className="size-14 shrink-0 rounded-xl" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-serif text-xl leading-tight">
-                  {l.quantite > 1 && <span className="font-sans text-base font-semibold">{l.quantite}× </span>}
-                  {l.nom}
-                </p>
-                {l.choix.length > 0 && <p className="truncate text-sm text-marron-doux">{l.choix.map((c) => c.nom).join(" · ")}</p>}
+            <li key={l.cle} className="py-3">
+              <div className="flex items-center gap-3">
+                <PhotoPlat src={l.photo} alt="" className="size-14 shrink-0 rounded-xl" />
+                <div className="min-w-0 flex-1">
+                  <p className="line-clamp-2 font-serif text-xl leading-tight">{l.nom}</p>
+                  {l.choix.length > 0 && <p className="truncate text-sm text-marron-doux">{l.choix.map((c) => c.nom).join(" · ")}</p>}
+                </div>
               </div>
-              <span className="text-base font-semibold">{prix(prixUnitaire(l) * l.quantite)}</span>
+              <div className="mt-2 flex items-center justify-between">
+                <div className="flex h-[52px] items-center rounded-full border-2 border-trait p-0.5">
+                  <button
+                    type="button"
+                    aria-label={l.quantite === 1 ? `Retirer ${l.nom}` : `Un ${l.nom} de moins`}
+                    onClick={() => panier.changerQuantite(l.cle, l.quantite - 1)}
+                    className="flex size-11 items-center justify-center rounded-full text-xl active:bg-sable"
+                  >
+                    {l.quantite === 1 ? (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                      </svg>
+                    ) : (
+                      "−"
+                    )}
+                  </button>
+                  <span className="w-8 text-center text-lg font-semibold">{l.quantite}</span>
+                  <button
+                    type="button"
+                    aria-label={`Un ${l.nom} de plus`}
+                    disabled={l.quantite >= 20}
+                    onClick={() => panier.changerQuantite(l.cle, l.quantite + 1)}
+                    className="flex size-11 items-center justify-center rounded-full text-xl active:bg-sable disabled:opacity-35"
+                  >
+                    +
+                  </button>
+                </div>
+                <span className="text-base font-semibold">{prix(prixUnitaire(l) * l.quantite)}</span>
+              </div>
             </li>
           ))}
         </ul>
