@@ -27,6 +27,17 @@ npx expo start        # puis scanner le QR avec l'appli Expo Go, ou « w » pour
 npm run typecheck
 ```
 
+## Version web (aperçu sur téléphone)
+
+En attendant les stores, la même appli tourne dans le navigateur à l'adresse `/appli` du site Olaía (https://olaia-commande.vercel.app/appli). Elle est générée dans `public/appli` et servie par le projet Next.js :
+
+```bash
+cd appli
+npm run export:web   # puis committer public/appli
+```
+
+À relancer après chaque changement de l'appli, sinon la version web reste l'ancienne.
+
 ## Publier sur l'App Store et le Play Store
 
 Avec EAS (Expo), dans le cloud : pas besoin de Mac.

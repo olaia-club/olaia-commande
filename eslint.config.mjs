@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Appli client (Expo) : son propre projet, ses propres règles.
     "appli/**",
+    // Version web de l'appli client, générée par appli/scripts/export-web.mjs.
+    "public/appli/**",
   ]),
 ]);
 
