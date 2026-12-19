@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { suggestionsApresAjout, type Proposition } from "@/lib/vente/suggestions";
 
+import type { FicheProduit as Fiche } from "@/lib/back-office/types";
 import type { Catalogue, Plat } from "@/lib/zelty/lecture";
 
 import { FicheProduit } from "./fiche-produit";
@@ -14,7 +15,7 @@ import { PhotoPlat } from "./photo-plat";
 import { AvecCa } from "./suggestions";
 
 /** La carte de la borne : catégories, plats et commande en cours. */
-export function CarteBorne({ catalogue, exemple = false }: { catalogue: Catalogue; exemple?: boolean }) {
+export function CarteBorne({ catalogue, exemple = false, fiches = {} }: { catalogue: Catalogue; exemple?: boolean; fiches?: Record<string, Fiche> }) {
   const { categories, plats, options } = catalogue;
   const panier = usePanier();
   const [ouvert, setOuvert] = useState<{ plat: Plat; categorie: string } | null>(null);
@@ -109,10 +110,17 @@ export function CarteBorne({ catalogue, exemple = false }: { catalogue: Catalogu
             <ul className="mt-5 grid grid-cols-3 gap-x-5 gap-y-6">
               {plats
                 .filter((p) => p.categories.includes(c.id))
+                // Les produits mis en avant dans le back-office passent en tête de leur catégorie.
+                .sort((a, b) => Number(!!fiches[b.id]?.misEnAvant) - Number(!!fiches[a.id]?.misEnAvant))
                 .map((p) => (
                   <li key={p.id} className="relative">
                     <button type="button" onClick={() => setOuvert({ plat: p, categorie: c.nom })} className="block w-full text-left">
-                      <PhotoPlat src={p.photo} alt={p.nom} className="aspect-[4/3] w-full rounded-[20px]" />
+                      <span className="relative block">
+                        <PhotoPlat src={p.photo} alt={p.nom} className="aspect-[4/3] w-full rounded-[20px]" />
+                        {fiches[p.id]?.misEnAvant && (
+                          <span className="absolute top-3 left-3 rounded-full bg-papier px-3 py-1.5 text-sm font-semibold shadow-sm">Coup de cœur</span>
+                        )}
+                      </span>
                       <span className="mt-2 block font-serif text-2xl leading-tight">{p.nom}</span>
                       <span className="mt-0.5 block text-lg font-semibold">{prix(p.prix)}</span>
                     </button>
@@ -199,6 +207,7 @@ export function CarteBorne({ catalogue, exemple = false }: { catalogue: Catalogu
         <FicheProduit
           plat={ouvert.plat}
           categorie={ouvert.categorie}
+          allergenes={fiches[ouvert.plat.id]?.allergenes ?? null}
           groupes={groupesDe(ouvert.plat)}
           onFermer={() => setOuvert(null)}
           onAjouter={(choix, quantite) => {

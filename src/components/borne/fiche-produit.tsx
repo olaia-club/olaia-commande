@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { nomAllergene } from "@/lib/back-office/allergenes";
 import type { GroupeOptions, Plat } from "@/lib/zelty/lecture";
 
 import { prix } from "./format";
@@ -11,13 +12,15 @@ import { PhotoPlat } from "./photo-plat";
 type Props = {
   plat: Plat;
   categorie: string | null;
+  /** Saisis dans le back-office. null : pas renseignés. */
+  allergenes?: string[] | null;
   groupes: GroupeOptions[];
   onFermer: () => void;
   onAjouter: (choix: ChoixPanier[], quantite: number) => void;
 };
 
 /** Fiche d'un plat : description, options lues dans Zelty, quantité. */
-export function FicheProduit({ plat, categorie, groupes, onFermer, onAjouter }: Props) {
+export function FicheProduit({ plat, categorie, allergenes = null, groupes, onFermer, onAjouter }: Props) {
   const [choisis, setChoisis] = useState<Record<string, string[]>>({});
   const [quantite, setQuantite] = useState(1);
 
@@ -73,7 +76,19 @@ export function FicheProduit({ plat, categorie, groupes, onFermer, onAjouter }: 
             </div>
 
             {plat.description && <p className="mt-3 text-lg leading-relaxed text-marron-doux">{plat.description}</p>}
-            <p className="mt-3 text-sm font-semibold text-marron-doux">Une allergie&nbsp;? Demande à l&apos;équipe avant de commander.</p>
+            {allergenes && allergenes.length > 0 ? (
+              <p className="mt-3 text-base">
+                <span className="font-semibold">Allergènes&nbsp;: </span>
+                {allergenes.map(nomAllergene).join(", ")}.
+                <span className="text-marron-doux"> Une question&nbsp;? Demande à l&apos;équipe.</span>
+              </p>
+            ) : allergenes ? (
+              <p className="mt-3 text-base">
+                Aucun des 14 allergènes majeurs.<span className="text-marron-doux"> Une question&nbsp;? Demande à l&apos;équipe.</span>
+              </p>
+            ) : (
+              <p className="mt-3 text-sm font-semibold text-marron-doux">Une allergie&nbsp;? Demande à l&apos;équipe avant de commander.</p>
+            )}
 
             {groupes.map((g) => {
               const actuels = choisis[g.id] ?? [];
