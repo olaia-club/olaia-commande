@@ -16,7 +16,7 @@ export function Entete() {
       <button
         type="button"
         onClick={() => {
-          vider();
+          vider("recommencer");
           router.replace("/borne");
         }}
         className="flex h-14 items-center gap-3 rounded-none border border-creme/40 px-6 text-sm font-medium uppercase tracking-[0.14em] transition-colors duration-400 active:bg-creme active:text-marron"

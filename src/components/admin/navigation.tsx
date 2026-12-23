@@ -7,6 +7,7 @@ const LIENS = [
   { href: "/admin", nom: "Accueil" },
   { href: "/admin/produits", nom: "Produits" },
   { href: "/admin/offres", nom: "Offres" },
+  { href: "/admin/statistiques", nom: "Statistiques" },
   { href: "/admin/reglages", nom: "Réglages des iPad" },
 ] as const;
 

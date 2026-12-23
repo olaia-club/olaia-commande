@@ -8,6 +8,7 @@ import type { GroupeOptions, Plat } from "@/lib/zelty/lecture";
 import { prix } from "./format";
 import { prixUnitaire, type ChoixPanier } from "./panier-context";
 import { PhotoPlat } from "./photo-plat";
+import { suivre } from "./suivi";
 
 type Props = {
   plat: Plat;
@@ -32,6 +33,11 @@ export function FicheProduit({ plat, categorie, allergenes = null, groupes, onFe
     window.addEventListener("keydown", echap);
     return () => window.removeEventListener("keydown", echap);
   }, [onFermer]);
+
+  const monteeNom = montee?.plat.nom ?? null;
+  useEffect(() => {
+    if (monteeNom) suivre("montee_vue", { cible: `${plat.nom} → ${monteeNom}` });
+  }, [monteeNom, plat.nom]);
 
   const basculer = (g: GroupeOptions, choixId: string) =>
     setChoisis((avant) => {
@@ -132,7 +138,10 @@ export function FicheProduit({ plat, categorie, allergenes = null, groupes, onFe
           {montee && onMontee && (
             <button
               type="button"
-              onClick={onMontee}
+              onClick={() => {
+                suivre("montee_prise", { cible: `${plat.nom} → ${montee.plat.nom}`, valeur: montee.ecart });
+                onMontee();
+              }}
               className="mx-10 mb-1 flex h-16 shrink-0 items-center justify-between gap-4 rounded-2xl bg-sable/70 px-6 text-left active:bg-sable"
             >
               <span className="font-serif text-2xl">Passe au {montee.plat.nom.toLowerCase()}</span>

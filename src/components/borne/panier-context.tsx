@@ -8,6 +8,7 @@ import type { TypeProduit } from "@/lib/vente/suggestions";
 import type { Catalogue } from "@/lib/zelty/lecture";
 
 import { somme } from "./format";
+import { nouvelleVisite, suivre } from "./suivi";
 
 export type ChoixPanier = { groupeId: string; choixId: string; nom: string; supplement: number };
 
@@ -104,7 +105,8 @@ type Panier = {
   catalogue: Catalogue | null;
   retenirCatalogue: (c: Catalogue) => void;
   terminer: (fin: Omit<FinCommande, "total" | "nbArticles" | "membre">) => void;
-  vider: () => void;
+  /** raison : « inactivite » ou « recommencer », pour les statistiques d'abandon. */
+  vider: (raison?: "inactivite" | "recommencer") => void;
 };
 
 const PanierContexte = createContext<Panier | null>(null);
@@ -119,9 +121,14 @@ export function PanierProvider({ children }: { children: ReactNode }) {
       total: somme(etat.lignes.map((l) => prixUnitaire(l) * l.quantite)),
       ajouter: (ligne, quantite) => {
         sonAjout();
+        suivre("ajout", { cible: ligne.nom, valeur: prixUnitaire({ prixBase: ligne.prixBase, choix: ligne.choix }) * quantite });
         envoyer({ type: "ajouter", ligne, quantite });
       },
-      changerQuantite: (cle, quantite) => envoyer({ type: "quantite", cle, quantite }),
+      changerQuantite: (cle, quantite) => {
+        const l = etat.lignes.find((x) => x.cle === cle);
+        if (l && quantite < l.quantite) suivre("retrait", { cible: l.nom, valeur: prixUnitaire(l) * (l.quantite - Math.max(0, quantite)) });
+        envoyer({ type: "quantite", cle, quantite });
+      },
       membre: etat.membre,
       choisirMembre: (membre) => envoyer({ type: "membre", membre }),
       fin: etat.fin,
@@ -133,9 +140,14 @@ export function PanierProvider({ children }: { children: ReactNode }) {
         const nbArticles = etat.lignes.reduce((n, l) => n + l.quantite, 0);
         const total = somme(etat.lignes.map((l) => prixUnitaire(l) * l.quantite));
         sonCommande();
+        suivre("commande", { cible: fin.mode, valeur: total });
         envoyer({ type: "terminer", fin: { ...fin, total, nbArticles, membre: etat.membre } });
       },
-      vider: () => envoyer({ type: "vider" }),
+      vider: (raison) => {
+        if (etat.lignes.length) suivre("abandon", { cible: raison ?? null, valeur: somme(etat.lignes.map((l) => prixUnitaire(l) * l.quantite)) });
+        envoyer({ type: "vider" });
+        nouvelleVisite();
+      },
     }),
     [etat, catalogue],
   );

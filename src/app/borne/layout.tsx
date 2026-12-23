@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { HauteurEcran } from "@/components/borne/hauteur-ecran";
 import { Inactivite } from "@/components/borne/inactivite";
 import { PanierProvider } from "@/components/borne/panier-context";
+import { SuiviTouches } from "@/components/borne/suivi-touches";
 import { AppliquerReglages } from "@/components/borne/reglages";
 import { lireReglages, sansBloquer } from "@/lib/back-office/lecture";
 import { REGLAGES_PAR_DEFAUT } from "@/lib/back-office/types";
@@ -30,6 +31,7 @@ export default function BorneLayout({ children }: LayoutProps<"/borne">) {
       <div className="borne fixed inset-x-0 top-0 flex h-[var(--hauteur-ecran,100dvh)] flex-col overflow-hidden">{children}</div>
       <HauteurEcran />
       <Inactivite />
+      <SuiviTouches />
       <Suspense fallback={null}>
         <Reglages />
       </Suspense>

@@ -6,6 +6,7 @@ import { chercherMembre, chercherParScan, envoyerCarte, inscrireMembre, prechauf
 import { telephoneLisible, type MembreClub, type RecompenseClub } from "@/lib/fimio/lecture";
 
 import { ScanCarte } from "./scan-carte";
+import { suivre } from "./suivi";
 import { prixEuro } from "./format";
 import { usePanier } from "./panier-context";
 
@@ -103,7 +104,10 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
   }, []);
 
   const suite = (r: ReponseClub, depuis: "numero" | "scan" | "inscription") => {
-    if (r.etat === "membre") setEtape({ nom: "membre", ...r });
+    if (r.etat === "membre") {
+      suivre(r.nouveau ? "club_cree" : "club_trouve", { cible: depuis });
+      setEtape({ nom: "membre", ...r });
+    }
     else if (r.etat === "inconnu") setEtape({ nom: "inscription" });
     else if (r.etat === "invalide") setEtape({ nom: depuis, message: r.message });
     else setEtape({ nom: "indisponible", message: r.message });
@@ -186,7 +190,10 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
         )}
 
         {debut && (etape.nom === "numero" || etape.nom === "scan") && (
-          <button type="button" onClick={fermer} className="mt-2 flex h-12 items-center px-6 text-lg font-semibold text-marron-doux underline underline-offset-4 active:text-marron">
+          <button type="button" onClick={() => {
+            suivre("club_sans");
+            fermer();
+          }} className="mt-2 flex h-12 items-center px-6 text-lg font-semibold text-marron-doux underline underline-offset-4 active:text-marron">
             Continuer sans le Club
           </button>
         )}
@@ -254,7 +261,10 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
               Le Club fait une pause
             </h2>
             <p className="mt-3 text-xl leading-relaxed text-marron-doux">{etape.message}</p>
-            <button type="button" onClick={fermer} className="mt-8 flex h-16 items-center rounded-none border-2 border-trait px-8 text-lg font-medium uppercase tracking-[0.14em] active:bg-sable">
+            <button type="button" onClick={() => {
+              suivre("club_sans");
+              fermer();
+            }} className="mt-8 flex h-16 items-center rounded-none border-2 border-trait px-8 text-lg font-medium uppercase tracking-[0.14em] active:bg-sable">
               Continuer sans le Club
             </button>
           </>
