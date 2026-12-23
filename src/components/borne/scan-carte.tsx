@@ -104,7 +104,7 @@ export function ScanCarte({
           {camera === "refusee" ? "Autorise la caméra pour ce site dans les réglages de l'iPad." : "Cet appareil ne donne pas accès à sa caméra."} En attendant, tape ton
           numéro.
         </p>
-        <button type="button" onClick={sansCamera} className="mt-2 flex h-16 items-center rounded-full bg-marron px-8 text-lg font-semibold text-papier active:bg-marron-fonce">
+        <button type="button" onClick={sansCamera} className="mt-2 flex h-16 items-center rounded-none bg-marron px-8 text-lg font-medium uppercase tracking-[0.14em] text-papier active:bg-marron-fonce">
           Taper mon numéro
         </button>
       </div>

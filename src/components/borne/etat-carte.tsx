@@ -27,7 +27,7 @@ export function EtatCarteIndisponible({ etat }: { etat: Indisponible }) {
         <h1 className="font-serif text-5xl leading-tight">{t.titre}</h1>
         <p className="text-xl leading-relaxed text-marron-doux">{t.corps}</p>
         {etat.etat === "erreur" && <p className="text-sm text-marron-doux">Détail technique : {etat.message}</p>}
-        <Link href="/borne" className="mt-2 flex h-16 items-center rounded-full border-2 border-trait px-8 text-lg font-semibold active:bg-sable">
+        <Link href="/borne" className="mt-2 flex h-16 items-center rounded-none border-2 border-trait px-8 text-lg font-medium uppercase tracking-[0.14em] active:bg-sable">
           Retour à l&apos;accueil
         </Link>
       </div>

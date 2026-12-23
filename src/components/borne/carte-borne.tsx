@@ -161,7 +161,7 @@ export function CarteBorne({ catalogue, exemple = false, fiches = {} }: { catalo
                 </div>
               </div>
               <div className="mt-2 flex items-center justify-between">
-                <div className="flex h-[52px] items-center rounded-full border-2 border-trait p-0.5">
+                <div className="flex h-[52px] items-center rounded-none border-2 border-trait p-0.5">
                   <button
                     type="button"
                     aria-label={l.quantite === 1 ? `Retirer ${l.nom}` : `Un ${l.nom} de moins`}
@@ -204,11 +204,11 @@ export function CarteBorne({ catalogue, exemple = false, fiches = {} }: { catalo
             </span>
           </div>
           {panier.nbArticles ? (
-            <Link href="/borne/panier" className="mt-4 flex h-[72px] items-center justify-center rounded-full bg-marron text-xl font-semibold text-papier active:bg-marron-fonce">
+            <Link href="/borne/panier" className="mt-4 flex h-[72px] items-center justify-center rounded-none bg-marron text-xl font-semibold text-papier active:bg-marron-fonce">
               Valider ma commande
             </Link>
           ) : (
-            <p className="mt-4 flex h-[72px] items-center justify-center rounded-full bg-marron/15 text-lg font-semibold text-marron-doux">Choisis un produit</p>
+            <p className="mt-4 flex h-[72px] items-center justify-center rounded-none bg-marron/15 text-lg font-semibold text-marron-doux">Choisis un produit</p>
           )}
         </div>
       </aside>

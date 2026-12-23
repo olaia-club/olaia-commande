@@ -42,7 +42,7 @@ export function AvecCa({
       >
         <div className="flex items-center justify-between">
           <h2 className="font-serif text-3xl">{proposition.titre}</h2>
-          <button type="button" onClick={nonMerci} className="h-12 shrink-0 rounded-full px-5 text-lg font-semibold text-marron-doux active:bg-sable">
+          <button type="button" onClick={nonMerci} className="h-12 shrink-0 rounded-none px-5 text-lg font-medium uppercase tracking-[0.14em] text-marron-doux active:bg-sable">
             {ajoutes.length ? "C'est tout" : "Non merci"}
           </button>
         </div>
@@ -81,7 +81,7 @@ export function PetitPlus({ proposition, ajouter, nonMerci }: { proposition: Pro
     <section aria-label={proposition.titre} className="mt-2 rounded-[28px] bg-sable/60 p-5">
       <div className="flex items-center justify-between">
         <h2 className="font-serif text-3xl">{proposition.titre}</h2>
-        <button type="button" onClick={nonMerci} className="h-12 rounded-full px-4 text-base font-semibold text-marron-doux active:bg-sable">
+        <button type="button" onClick={nonMerci} className="h-12 rounded-none px-4 text-base font-medium uppercase tracking-[0.14em] text-marron-doux active:bg-sable">
           Non merci
         </button>
       </div>

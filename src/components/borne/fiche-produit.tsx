@@ -127,7 +127,7 @@ export function FicheProduit({ plat, categorie, allergenes = null, groupes, onFe
           </div>
 
           <div className="flex shrink-0 items-center gap-5 border-t border-trait px-10 py-6">
-            <div className="flex h-[72px] items-center rounded-full border-2 border-trait p-1.5">
+            <div className="flex h-[72px] items-center rounded-none border-2 border-trait p-1.5">
               <button type="button" aria-label="Un de moins" disabled={quantite <= 1} onClick={() => setQuantite((q) => Math.max(1, q - 1))} className="flex size-14 items-center justify-center rounded-full bg-sable/60 text-3xl disabled:opacity-35">
                 −
               </button>
@@ -142,7 +142,7 @@ export function FicheProduit({ plat, categorie, allergenes = null, groupes, onFe
               type="button"
               disabled={manquants.length > 0}
               onClick={() => onAjouter(selection, quantite)}
-              className="h-[72px] flex-1 rounded-full bg-marron px-6 text-xl font-semibold text-papier disabled:bg-marron/35"
+              className="h-[72px] flex-1 rounded-none bg-marron px-6 text-xl font-semibold text-papier disabled:bg-marron/35"
             >
               {manquants.length ? `Choisis : ${manquants.map((g) => g.nom.toLowerCase()).join(", ")}` : `Ajouter · ${prix(unitaire * quantite)} €`}
             </button>

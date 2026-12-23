@@ -66,7 +66,7 @@ export default function Merci() {
             <button
               type="button"
               onClick={nouvelle}
-              className="flex h-[84px] items-center rounded-full bg-marron px-12 text-xl font-semibold text-papier active:bg-marron-fonce"
+              className="flex h-[84px] items-center rounded-none bg-marron px-12 text-xl font-semibold text-papier active:bg-marron-fonce"
             >
               Nouvelle commande
             </button>

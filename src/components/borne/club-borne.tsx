@@ -123,7 +123,7 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
               {debut ? "Tu as la carte Club ?" : "Club Olaía"}
             </h2>
             {debut && <p className="mt-1 text-lg text-marron-doux">Ton numéro, et ta commande te rapporte des points.</p>}
-            <div role="tablist" aria-label="Comment retrouver ta carte" className="mt-5 grid w-full grid-cols-2 rounded-full bg-creme p-1.5">
+            <div role="tablist" aria-label="Comment retrouver ta carte" className="mt-5 grid w-full grid-cols-2 rounded-none bg-creme p-1.5">
               {(
                 [
                   ["numero", "Mon numéro"],
@@ -136,7 +136,7 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
                   role="tab"
                   aria-selected={etape.nom === nom}
                   onClick={() => setEtape({ nom })}
-                  className="h-14 rounded-full text-lg font-semibold text-marron-doux aria-selected:bg-marron aria-selected:text-papier"
+                  className="h-14 rounded-none text-lg font-medium uppercase tracking-[0.14em] text-marron-doux aria-selected:bg-marron aria-selected:text-papier"
                 >
                   {libelle}
                 </button>
@@ -173,7 +173,7 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
               type="button"
               disabled={chiffres.length !== 10 || enCours}
               onClick={() => demarrer(async () => suite(await chercherMembre(chiffres), "numero"))}
-              className="mt-6 flex h-[76px] w-full items-center justify-center rounded-full bg-marron text-xl font-semibold text-papier active:bg-marron-fonce disabled:opacity-35"
+              className="mt-6 flex h-[76px] w-full items-center justify-center rounded-none bg-marron text-xl font-semibold text-papier active:bg-marron-fonce disabled:opacity-35"
             >
               {enCours ? "Recherche de ta carte…" : "Retrouver ma carte"}
             </button>
@@ -225,14 +225,14 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
               <button
                 type="button"
                 onClick={() => setEtape({ nom: "numero" })}
-                className="flex h-[76px] items-center rounded-full border-2 border-trait px-8 text-lg font-semibold active:bg-sable"
+                className="flex h-[76px] items-center rounded-none border-2 border-trait px-8 text-lg font-semibold active:bg-sable"
               >
                 Changer de numéro
               </button>
               <button
                 type="submit"
                 disabled={!prenom.trim() || enCours}
-                className="flex h-[76px] flex-1 items-center justify-center rounded-full bg-marron text-xl font-semibold text-papier active:bg-marron-fonce disabled:opacity-35"
+                className="flex h-[76px] flex-1 items-center justify-center rounded-none bg-marron text-xl font-semibold text-papier active:bg-marron-fonce disabled:opacity-35"
               >
                 {enCours ? "Création…" : "Créer ma carte"}
               </button>
@@ -249,7 +249,7 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
               Le Club fait une pause
             </h2>
             <p className="mt-3 text-xl leading-relaxed text-marron-doux">{etape.message}</p>
-            <button type="button" onClick={fermer} className="mt-8 flex h-16 items-center rounded-full border-2 border-trait px-8 text-lg font-semibold active:bg-sable">
+            <button type="button" onClick={fermer} className="mt-8 flex h-16 items-center rounded-none border-2 border-trait px-8 text-lg font-medium uppercase tracking-[0.14em] active:bg-sable">
               Continuer sans le Club
             </button>
           </>
@@ -351,7 +351,7 @@ function CarteMembre({
                 const r = await envoyerCarte(membre.id);
                 setSms(r.ok ? { etat: "envoye" } : { etat: "erreur", message: r.message });
               }}
-              className="flex h-14 items-center rounded-full border-2 border-trait px-7 text-base font-semibold active:bg-sable disabled:opacity-50"
+              className="flex h-14 items-center rounded-none border-2 border-trait px-7 text-base font-medium uppercase tracking-[0.14em] active:bg-sable disabled:opacity-50"
             >
               {sms.etat === "envoi" ? "Envoi…" : "Recevoir ma carte Wallet par SMS"}
             </button>
@@ -362,7 +362,7 @@ function CarteMembre({
       <button
         type="button"
         onClick={valider}
-        className="mt-6 flex h-[76px] w-full items-center justify-center rounded-full bg-marron text-xl font-semibold text-papier active:bg-marron-fonce"
+        className="mt-6 flex h-[76px] w-full items-center justify-center rounded-none bg-marron text-xl font-semibold text-papier active:bg-marron-fonce"
       >
         Continuer ma commande
       </button>

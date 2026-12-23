@@ -35,7 +35,7 @@ export default async function AccueilBorne() {
           </div>
           <h1 className="font-serif text-[104px] leading-none">Bienvenue au spot.</h1>
           <p className="mt-4 font-serif text-4xl text-papier/90 italic">Touche l&apos;écran pour commander.</p>
-          <span className="mt-12 inline-flex h-24 items-center gap-4 rounded-full bg-papier px-14 text-2xl font-semibold text-marron">
+          <span className="mt-12 inline-flex h-24 items-center gap-4 rounded-none bg-papier px-14 text-lg font-medium uppercase tracking-[0.14em] text-marron">
             Commander
             <span aria-hidden>→</span>
           </span>

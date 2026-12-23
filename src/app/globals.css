@@ -29,7 +29,25 @@
 }
 
 /* Borne iPad : pas de sélection de texte, pas de surbrillance au toucher, pas de rebond. */
+/*
+ * Appli iPad : charte du site internet (olaia-site, déc. 2026).
+ * Crème et chocolat, IBM Plex Mono pour le texte, boutons à angles droits.
+ * Le back-office garde la charte v5 ci-dessus.
+ */
 .borne {
+  --color-creme: #f3eadb;
+  --color-papier: #f8f1e6;
+  --color-sable: #e6dacb;
+  --color-marron: #4a2616;
+  --color-marron-fonce: #3e1f11;
+  --color-marron-doux: #7a5444;
+  --color-trait: rgb(42 18 6 / 0.16);
+  --color-accent: #d9b89a;
+  --font-sans: var(--font-plex-mono), ui-monospace, monospace;
+  --ease-olaia: cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--font-sans);
+  color: #2a1206;
+  background: var(--color-creme);
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
