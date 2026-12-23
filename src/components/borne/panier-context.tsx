@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useMemo, useReducer, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
 
 import { sonAjout, sonCommande } from "@/lib/sons";
 import type { MembreClub } from "@/lib/fimio/lecture";
@@ -44,6 +44,8 @@ type Etat = {
   fin: FinCommande | null;
   /** Suggestions refusées (« Non merci ») : plus proposées pendant cette commande. */
   refuses: TypeProduit[];
+  /** Faux jusqu'à la relecture du panier gardé dans l'onglet. */
+  pret?: boolean;
 };
 
 type Action =
@@ -52,7 +54,8 @@ type Action =
   | { type: "membre"; membre: MembreClub | null }
   | { type: "terminer"; fin: FinCommande }
   | { type: "refuser"; produit: TypeProduit }
-  | { type: "vider" };
+  | { type: "vider" }
+  | { type: "restaurer"; etat: Etat | null };
 
 export const cleLigne = (platId: string, choix: ChoixPanier[]) =>
   [platId, ...choix.map((c) => `${c.groupeId}:${c.choixId}`).sort()].join("|");
@@ -81,16 +84,49 @@ function reducteur(etat: Etat, action: Action): Etat {
       return { ...etat, membre: action.membre };
     case "vider":
       // Client suivant : ni panier ni carte du Club.
-      return { lignes: [], membre: null, fin: null, refuses: [] };
+      return { lignes: [], membre: null, fin: null, refuses: [], pret: true };
     case "terminer":
       // Le panier est vidé tout de suite : l'écran de fin garde seulement le résumé.
-      return { lignes: [], membre: null, fin: action.fin, refuses: [] };
+      return { lignes: [], membre: null, fin: action.fin, refuses: [], pret: true };
     case "refuser":
       return etat.refuses.includes(action.produit) ? etat : { ...etat, refuses: [...etat.refuses, action.produit] };
+    case "restaurer":
+      return { ...(action.etat ?? etat), pret: true };
+  }
+}
+
+/**
+ * Le panier est aussi gardé dans l'onglet (sessionStorage) : si l'iPad
+ * recharge la page (mise à jour de l'appli, réseau qui coupe), le client
+ * retrouve sa commande au lieu d'un panier vide. « Recommencer », la mise en
+ * veille et la fin de commande le vident comme avant.
+ */
+const CLE_STOCKAGE = "olaia-borne-panier";
+
+function lireStockage(): Etat | null {
+  try {
+    const brut = window.sessionStorage.getItem(CLE_STOCKAGE);
+    if (!brut) return null;
+    const e = JSON.parse(brut) as Partial<Etat>;
+    if (!Array.isArray(e.lignes)) return null;
+    return { lignes: e.lignes, membre: e.membre ?? null, fin: e.fin ?? null, refuses: Array.isArray(e.refuses) ? e.refuses : [] };
+  } catch {
+    return null;
+  }
+}
+
+function ecrireStockage(etat: Etat) {
+  try {
+    if (!etat.lignes.length && !etat.membre && !etat.fin) window.sessionStorage.removeItem(CLE_STOCKAGE);
+    else window.sessionStorage.setItem(CLE_STOCKAGE, JSON.stringify({ ...etat, pret: undefined }));
+  } catch {
+    // Stockage indisponible (navigation privée) : le panier reste en mémoire.
   }
 }
 
 type Panier = {
+  /** Faux jusqu'à la relecture du panier gardé dans l'onglet (premier affichage). */
+  pret: boolean;
   lignes: LignePanier[];
   nbArticles: number;
   total: number;
@@ -114,8 +150,17 @@ const PanierContexte = createContext<Panier | null>(null);
 export function PanierProvider({ children }: { children: ReactNode }) {
   const [etat, envoyer] = useReducer(reducteur, { lignes: [], membre: null, fin: null, refuses: [] });
   const [catalogue, retenirCatalogue] = useState<Catalogue | null>(null);
+  const pret = etat.pret === true;
+
+  useEffect(() => envoyer({ type: "restaurer", etat: lireStockage() }), []);
+
+  useEffect(() => {
+    if (pret) ecrireStockage(etat);
+  }, [etat, pret]);
+
   const valeur = useMemo<Panier>(
     () => ({
+      pret,
       lignes: etat.lignes,
       nbArticles: etat.lignes.reduce((n, l) => n + l.quantite, 0),
       total: somme(etat.lignes.map((l) => prixUnitaire(l) * l.quantite)),
@@ -149,7 +194,7 @@ export function PanierProvider({ children }: { children: ReactNode }) {
         nouvelleVisite();
       },
     }),
-    [etat, catalogue],
+    [etat, catalogue, pret],
   );
   return <PanierContexte.Provider value={valeur}>{children}</PanierContexte.Provider>;
 }

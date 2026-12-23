@@ -87,14 +87,21 @@ export function suggestionsApresAjout(
   return null;
 }
 
-/** Dans le panier, avant de valider : le dernier « petit plus », ou null. */
-export function suggestionsPanier(catalogue: Catalogue, panierPlatIds: string[], refuses: ReadonlySet<TypeProduit> = new Set(), max = 3): Proposition | null {
+/**
+ * Dans le panier, avant de valider : toujours un « petit plus », tant que la
+ * carte a quelque chose à proposer. D'abord ce qui manque (de quoi boire, une
+ * douceur), sinon une autre douceur ou une autre boisson que celles déjà
+ * prises. Les « Non merci » de la fenêtre « Avec ça ? » ne comptent pas ici :
+ * le panier est la dernière occasion, et il a son propre « Non merci ».
+ */
+export function suggestionsPanier(catalogue: Catalogue, panierPlatIds: string[], max = 3): Proposition | null {
   if (!panierPlatIds.length) return null;
   const pris = new Set(panierPlatIds);
   const types = new Set(panierPlatIds.map((id) => catalogue.plats.find((p) => p.id === id)).map((p) => (p ? typeDePlat(p, catalogue) : null)));
-  for (const type of manques(types, null).filter((t) => !refuses.has(t))) {
+  const ordre = [...new Set<TypeProduit>([...manques(types, null), "douceur", "boisson"])];
+  for (const type of ordre) {
     const plats = candidats(catalogue, type, pris, max);
-    if (plats.length) return { type, titre: type === "douceur" ? "Un petit plus avant de valider ?" : TITRES[type], plats };
+    if (plats.length) return { type, titre: type === "douceur" ? "Un petit plus avant de valider ?" : TITRES[type], plats };
   }
   return null;
 }
