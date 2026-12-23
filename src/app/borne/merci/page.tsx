@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { Confettis } from "@/components/borne/confettis";
 import { prixEuro } from "@/components/borne/format";
 import { usePanier } from "@/components/borne/panier-context";
 
@@ -43,7 +44,8 @@ export default function Merci() {
   const prenom = fin.membre?.prenom;
 
   return (
-    <div className="flex flex-1 flex-col bg-creme">
+    <div className="relative flex flex-1 flex-col bg-creme">
+      <Confettis />
       {fin.apercu && (
         <p className="bg-marron px-6 py-2.5 text-center text-base font-semibold text-papier">
           Aperçu de l&apos;écran de fin : cette commande n&apos;est pas envoyée à Zelty et rien n&apos;est encaissé.
@@ -52,7 +54,7 @@ export default function Merci() {
       <div className="flex min-h-0 flex-1">
         <section className="flex flex-1 flex-col justify-center px-16">
           <Image src="/brand/olaia-logo-marron.svg" alt="Olaía" width={151} height={60} className="h-[60px] w-auto self-start" />
-          <h1 className="mt-10 font-serif text-[88px] leading-[0.95]">{prenom ? `Merci ${prenom} !` : "Merci !"}</h1>
+          <h1 className="borne-monte mt-10 font-serif text-[88px] leading-[0.95]">{prenom ? `Merci ${prenom} !` : "Merci !"}</h1>
           <p className="mt-5 max-w-[560px] text-2xl leading-snug text-marron-doux">
             {fin.mode === "sur-place" ? "Installe-toi, on t'appelle au comptoir dès que c'est prêt." : "On t'appelle au comptoir dès que c'est prêt, à emporter."}
           </p>
@@ -78,7 +80,7 @@ export default function Merci() {
           <div className="rounded-[28px] bg-papier px-8 py-7 text-center">
             <p className="text-base font-semibold text-marron-doux">Ton numéro de commande</p>
             {fin.numero ? (
-              <p className="mt-1 font-serif text-[112px] leading-none">{fin.numero}</p>
+              <p className="borne-tampon mt-1 font-serif text-[112px] leading-none">{fin.numero}</p>
             ) : (
               <p className="mt-3 text-lg leading-snug">Il s&apos;affichera ici dès que les commandes partiront dans Zelty.</p>
             )}
