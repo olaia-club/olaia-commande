@@ -1,14 +1,7 @@
 import type { CSSProperties } from "react";
 
-// Couleurs du site : chocolat, sable, clay, tuiles beiges, doré du Club.
-const PLANCHES = [
-  { fond: "#4a2616", bande: "#d9b89a" },
-  { fond: "#d9b89a", bande: "#4a2616" },
-  { fond: "#d5ae52", bande: "#f3eadb" },
-  { fond: "#7a5444", bande: "#e6dacb" },
-  { fond: "#e6dacb", bande: "#541f09" },
-  { fond: "#541f09", bande: "#d5ae52" },
-];
+// Couleurs du site : chocolat, sable, clay, doré du Club, marron doux.
+const COULEURS = ["#4a2616", "#d9b89a", "#541f09", "#d5ae52", "#7a5444"];
 const NOMBRE = 30;
 
 // Pseudo-aléatoire fixe : même pluie au rendu serveur et client.
@@ -17,14 +10,14 @@ function hasard(i: number, graine: number) {
   return x - Math.floor(x);
 }
 
-/** Petite planche de surf vue de dessus : nez arrondi, deux bandes, dérives. */
-function Planche({ fond, bande }: { fond: string; bande: string }) {
+// Planche de surf du site Olaía (brand/board-v.svg), au trait, d'une seule couleur.
+const PLANCHE =
+  "M47.43 292.43C47.36 292.25 47.40 291.52 47.51 290.80C47.63 290.08 47.85 287.72 48.00 285.56C48.15 283.39 48.37 280.89 48.50 280.00C48.63 279.11 48.85 276.69 48.99 274.62C49.14 272.56 49.38 269.94 49.54 268.80C49.77 267.12 49.75 265.67 49.41 261.17C48.33 246.90 47.34 229.45 46.99 218.35C46.85 214.10 46.63 208.26 46.49 205.38C45.65 187.39 45.73 125.28 46.63 101.00C47.20 85.61 47.22 74.39 46.68 70.55C46.44 68.86 46.13 65.77 45.99 63.68C45.85 61.59 45.63 58.98 45.50 57.88C45.36 56.77 45.14 53.68 45.00 51.00C44.85 48.32 44.63 44.94 44.50 43.50C44.37 42.06 44.14 37.78 44.00 34.00C43.86 30.22 43.63 24.71 43.51 21.75C43.13 13.15 43.10 6.30 43.43 5.97C43.91 5.49 45.19 6.19 46.89 7.86C48.23 9.19 48.85 9.99 50.18 12.12C50.72 13.00 53.73 19.17 54.09 20.17C54.29 20.69 54.70 21.74 55.00 22.50C56.42 26.07 59.39 34.77 60.49 38.62C60.81 39.73 61.28 41.27 61.53 42.06C61.79 42.85 62.00 43.69 62.00 43.92C62.00 44.15 62.22 45.08 62.48 45.98C63.89 50.77 66.85 68.88 68.25 81.25C69.83 95.25 70.59 104.38 71.43 119.38C71.99 129.49 72.08 169.50 71.56 176.75C71.38 179.16 71.14 183.40 71.01 186.18C70.56 195.96 69.04 212.70 67.48 225.12C65.66 239.57 64.35 247.76 60.48 268.81C58.01 282.28 55.88 288.02 52.27 290.95C50.32 292.54 47.77 293.32 47.43 292.43ZM40.00 290.42C39.11 289.54 37.74 287.88 36.97 286.73C35.63 284.72 33.00 279.56 33.00 278.93C33.00 278.77 32.79 278.07 32.53 277.38C31.64 275.00 31.44 274.37 31.11 272.88C30.93 272.05 30.61 270.76 30.41 270.00C29.60 266.99 28.46 260.39 26.52 247.50C25.14 238.41 24.45 232.94 23.51 224.00C22.61 215.36 21.44 200.14 21.12 193.00C20.28 174.36 20.16 168.98 20.17 151.38C20.18 141.06 20.31 129.53 20.47 125.75C20.62 121.97 20.86 115.16 21.00 110.62C21.14 106.09 21.37 100.91 21.50 99.12C21.64 97.34 21.86 93.36 21.99 90.29C22.13 87.21 22.41 82.37 22.61 79.54C23.56 66.53 23.79 62.67 24.01 56.25C24.14 52.47 24.36 47.86 24.50 46.00C24.64 44.14 24.86 40.94 24.99 38.88C25.25 34.64 25.78 30.18 26.51 26.11C26.78 24.59 27.00 23.11 27.00 22.84C27.00 22.56 27.21 21.61 27.47 20.73C27.73 19.85 28.19 18.17 28.51 17.00C30.16 10.82 33.80 6.58 36.15 8.12C36.68 8.47 36.78 8.69 36.68 9.33C36.61 9.77 36.65 11.42 36.76 13.00C39.03 43.83 39.59 66.64 40.02 144.50C40.16 169.87 40.38 192.48 40.50 194.75C40.62 197.02 40.84 203.15 40.99 208.38C41.14 213.60 41.37 219.73 41.50 222.00C42.37 236.92 42.76 291.80 42.00 291.94C41.79 291.98 40.89 291.29 40.00 290.42ZM11.30 281.38C7.70 278.35 8.19 267.54 12.33 258.77C14.04 255.16 15.36 253.67 20.38 249.71C22.69 247.88 23.12 247.66 23.75 248.00C24.38 248.34 24.42 248.52 24.86 253.85C25.07 256.31 25.40 259.46 25.61 260.85C26.62 267.79 26.80 269.27 26.66 269.62C26.56 269.89 26.16 270.00 25.32 270.00C23.14 270.00 21.14 271.49 19.08 274.62C18.44 275.59 17.72 276.68 17.46 277.05C17.21 277.42 17.00 277.78 17.00 277.85C17.00 278.14 15.36 280.37 14.58 281.15C13.52 282.21 12.39 282.29 11.30 281.38Z";
+
+function Planche({ couleur }: { couleur: string }) {
   return (
-    <svg viewBox="0 0 28 72" className="size-full" aria-hidden>
-      <path d="M14 1C22 6 26 22 26 38C26 54 22 66 14 71C6 66 2 54 2 38C2 22 6 6 14 1Z" fill={fond} />
-      <path d="M4.6 19H23.4C24 21 24.4 23 24.6 25H3.4C3.6 23 4 21 4.6 19Z M3.1 29H24.9L25 31.5H3Z" fill={bande} />
-      <path d="M14 34V68" stroke={bande} strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
-      <path d="M14 56L17 64H11Z" fill={bande} />
+    <svg viewBox="7.8 4.8 65.2 289" className="size-full" aria-hidden>
+      <path fill={couleur} fillRule="evenodd" d={PLANCHE} />
     </svg>
   );
 }
@@ -32,13 +25,16 @@ function Planche({ fond, bande }: { fond: string; bande: string }) {
 /** Pluie de petites planches de surf, une seule fois, à l'arrivée sur l'écran de fin. */
 export function Confettis() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+    >
       {Array.from({ length: NOMBRE }, (_, i) => {
         const taille = 0.8 + hasard(i, 5) * 0.55;
         const style = {
           left: `${hasard(i, 1) * 100}%`,
-          width: 24 * taille,
-          height: 62 * taille,
+          width: 18 * taille,
+          height: 80 * taille,
           "--derive": `${(hasard(i, 2) - 0.5) * 240}px`,
           "--tour": `${(hasard(i, 3) > 0.5 ? 1 : -1) * (180 + hasard(i, 3) * 360)}deg`,
           "--delai": `${hasard(i, 4) * 0.9}s`,
@@ -46,7 +42,7 @@ export function Confettis() {
         } as CSSProperties;
         return (
           <span key={i} className="borne-confetti absolute top-0" style={style}>
-            <Planche {...PLANCHES[i % PLANCHES.length]} />
+            <Planche couleur={COULEURS[i % COULEURS.length]} />
           </span>
         );
       })}
