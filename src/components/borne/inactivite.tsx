@@ -4,13 +4,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { usePanier } from "./panier-context";
+import { reglagesBorne } from "./reglages";
 
-const INACTIF_APRES = 75; // secondes sans toucher l'écran
 const COMPTE_A_REBOURS = 15;
 
 /**
- * Sur une borne, le client suivant ne doit jamais tomber sur la commande du
- * précédent : après 75 s sans contact, on demande « Tu es toujours là ? »,
+ * Sur l'iPad, le client suivant ne doit jamais tomber sur la commande du
+ * précédent : après 75 s sans contact (réglable dans le back-office), on demande « Tu es toujours là ? »,
  * puis on vide le panier et on revient à l'accueil.
  */
 export function Inactivite() {
@@ -33,8 +33,9 @@ export function Inactivite() {
     window.addEventListener("pointerdown", toucher, { passive: true });
     const minuteur = window.setInterval(() => {
       const inactif = (Date.now() - dernierContact.current) / 1000;
-      if (inactif < INACTIF_APRES) return;
-      const reste = Math.ceil(INACTIF_APRES + COMPTE_A_REBOURS - inactif);
+      const apres = reglagesBorne.veilleSecondes;
+      if (inactif < apres) return;
+      const reste = Math.ceil(apres + COMPTE_A_REBOURS - inactif);
       if (reste > 0) {
         setRestant(reste);
         return;

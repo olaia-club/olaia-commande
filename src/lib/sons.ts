@@ -5,16 +5,19 @@
  * Les sons sont synthétisés avec Web Audio : aucun fichier à charger, rien à
  * licencier. Le volume et le mode silencieux sont ceux de l'iPad.
  *
- * Pour couper le son sur un iPad : ouvrir une fois /borne?son=0 (et ?son=1 pour le
- * remettre). Le choix est gardé sur cet iPad. Il passera dans les réglages des
- * iPad du back-office quand celui-ci existera.
+ * Le son se coupe pour tous les iPad dans le back-office (Réglages des iPad).
+ * Pour un seul iPad : ouvrir une fois /borne?son=0 (et ?son=1 pour le remettre),
+ * le choix est gardé sur cet iPad.
  */
+
+import { reglagesBorne } from "@/components/borne/reglages";
 
 const CLE = "olaia-son";
 
 let contexte: AudioContext | null = null;
 
 function sonActif(): boolean {
+  if (!reglagesBorne.son) return false;
   try {
     const demande = new URLSearchParams(window.location.search).get("son");
     if (demande === "0" || demande === "1") localStorage.setItem(CLE, demande);

@@ -47,15 +47,36 @@ Ce n'est pas une borne : c'est un logiciel en ligne (SaaS) qu'on ouvre sur l'iPa
 | Écran de fin : merci, numéro de commande, Club, retour à l'accueil après 20 s | `/borne/merci` | fait (aperçu tant que l'envoi n'est pas branché) |
 | Envoi à la caisse Zelty et paiement au terminal | | à brancher |
 | Points crédités après paiement, récompenses sur l'iPad | | avec le paiement |
-| Mode express, back-office | | à venir |
+| Mode express | | à venir |
 
 - La carte (plats, catégories, options, prix, photos) est lue dans Zelty et gardée une minute : un plat désactivé dans Zelty disparaît de l'iPad en une à deux minutes.
 - Sans `ZELTY_API_KEY`, l'appli affiche une **carte d'exemple** (`src/lib/carte-exemple.ts`, produits et prix imaginés), signalée comme telle sur l'écran. Dès que la clé est ajoutée, la carte Zelty la remplace.
 - Si Zelty ne répond pas ou renvoie une carte vide, l'appli l'affiche au lieu d'une carte.
-- Après 75 s sans contact, l'appli demande « Tu es toujours là ? », puis vide le panier et revient à l'accueil.
+- Après 75 s sans contact (réglable dans le back-office), l'appli demande « Tu es toujours là ? », puis vide le panier et revient à l'accueil.
 - Le Club vit dans **FIMIO**, logiciel à part avec son propre compte Olaía : l'appli ne garde ni carte ni point. Elle utilise l'API borne de FIMIO (son nom dans FIMIO) avec `FIMIO_BORNE_CLE` (générée dans FIMIO > Fidélité > Borne). Le client tape son portable ou montre le QR de sa carte Wallet à la caméra avant (lu sur l'iPad avec jsQR, l'image ne part nulle part). L'appli retrouve sa carte ou la crée (prénom, accord SMS facultatif) et affiche son solde et sa prochaine récompense. Carte créée : QR à scanner avec son téléphone pour l'ajouter au Wallet. Carte existante : « Recevoir ma carte Wallet par SMS », envoyé par FIMIO au numéro de la carte seulement. La carte Wallet se met à jour toute seule quand les points changent dans FIMIO. Seuls le prénom et le solde reviennent vers l'iPad. Sans clé, l'écran dit « pas encore relié à FIMIO ».
 - Les points de la commande seront envoyés à FIMIO après le paiement (`crediterCommande` dans `src/lib/fimio/club.ts`, prêt, appelé quand le terminal sera branché). FIMIO ignore un deuxième envoi de la même commande.
-- Les allergènes ne viennent pas de Zelty : la fiche renvoie vers l'équipe tant que le back-office ne les gère pas.
+- Les allergènes ne viennent pas de Zelty : ils se saisissent dans le back-office. Tant qu'un produit n'est pas renseigné, la fiche renvoie vers l'équipe.
+
+## Le back-office
+
+Adresse : `/admin`, réservé à l'équipe (compte Supabase inscrit dans la table `equipe`, pas d'inscription publique).
+
+| Écran | Ce qu'on y fait | Effet sur l'iPad |
+| --- | --- | --- |
+| Accueil | Allergènes à renseigner, offre du jour, état des branchements (Zelty, FIMIO, paiement) | |
+| Produits | Les 14 allergènes de chaque produit, « Coup de cœur » | Allergènes sur la fiche produit ; coups de cœur en tête de leur catégorie, avec un badge |
+| Offres | Message de l'accueil, avec dates | Affiché au-dessus de « Commander » pendant ses dates |
+| Réglages des iPad | Sons, vidéo d'accueil, délai de mise en veille | Pour tous les iPad |
+
+- Produits, prix et ruptures restent dans Zelty : le back-office n'ajoute que ce que Zelty ne gère pas. Une remise annoncée dans une offre se règle dans Zelty.
+- L'iPad lit ces données avec la clé publique de Supabase (lecture seule grâce aux règles RLS), en cache, rafraîchi à chaque enregistrement. Si Supabase ne répond pas, l'iPad continue sans.
+
+### Mise en route (une fois)
+
+1. Supabase > SQL Editor : coller `supabase/migrations/0001_back_office.sql` et lancer.
+2. Vercel > Settings > Environment Variables : `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Supabase > Project Settings > API), puis redéployer.
+3. Supabase > Authentication > Sign In / Providers : désactiver « Allow new users to sign up ».
+4. Supabase > Authentication > Users > Add user pour chaque membre de l'équipe, puis l'ajouter à la table `equipe` (ligne en bas du fichier SQL).
 
 ## Organisation
 

@@ -1,13 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { OffreAccueil } from "@/components/borne/offre-accueil";
+import { lireOffres, lireReglages, sansBloquer } from "@/lib/back-office/lecture";
+import { REGLAGES_PAR_DEFAUT } from "@/lib/back-office/types";
+
 /**
- * Accueil de la borne, en boucle quand personne ne commande. La vidéo d'Olaía
- * se branche avec NEXT_PUBLIC_BORNE_VIDEO (adresse d'un .mp4) ; sans elle, la
- * photo surf de la charte, qui avance lentement.
+ * Accueil de l'appli iPad, en boucle quand personne ne commande. La vidéo
+ * d'Olaía se règle dans le back-office (ou NEXT_PUBLIC_BORNE_VIDEO) ; sans
+ * elle, la photo surf de la charte, qui avance lentement. L'offre du moment,
+ * saisie dans le back-office, s'affiche au-dessus du bouton.
  */
-export default function AccueilBorne() {
-  const video = process.env.NEXT_PUBLIC_BORNE_VIDEO;
+export default async function AccueilBorne() {
+  const [reglages, offres] = await Promise.all([sansBloquer(lireReglages, REGLAGES_PAR_DEFAUT), sansBloquer(lireOffres, [])]);
+  const video = reglages.videoAccueil || process.env.NEXT_PUBLIC_BORNE_VIDEO;
 
   return (
     <Link href="/borne/carte" className="relative block flex-1 overflow-hidden bg-marron-fonce text-papier" aria-label="Touche l'écran pour commander">
@@ -22,6 +28,9 @@ export default function AccueilBorne() {
         <Image src="/brand/olaia-logo-complet-blanc.svg" alt="Olaía, good coffee, good vibes" width={210} height={114} priority className="h-[114px] w-auto self-start" />
 
         <div>
+          <div className="mb-10">
+            <OffreAccueil offres={offres} />
+          </div>
           <h1 className="font-serif text-[104px] leading-none">Bienvenue au spot.</h1>
           <p className="mt-4 font-serif text-4xl text-papier/90 italic">Touche l&apos;écran pour commander.</p>
           <span className="mt-12 inline-flex h-24 items-center gap-4 rounded-full bg-papier px-14 text-2xl font-semibold text-marron">
