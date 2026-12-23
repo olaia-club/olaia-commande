@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 
-import { chercherMembre, chercherParScan, envoyerCarte, inscrireMembre, type ReponseClub } from "@/app/borne/club-actions";
+import { chercherMembre, chercherParScan, envoyerCarte, inscrireMembre, prechauffer, type ReponseClub } from "@/app/borne/club-actions";
 import { telephoneLisible, type MembreClub, type RecompenseClub } from "@/lib/fimio/lecture";
 
 import { ScanCarte } from "./scan-carte";
@@ -96,6 +96,11 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
   const [sms, setSms] = useState(false);
   const [etape, setEtape] = useState<Etape>({ nom: "numero" });
   const [enCours, demarrer] = useTransition();
+
+  // Pendant que le client tape son numéro, le serveur se relie déjà à FIMIO.
+  useEffect(() => {
+    prechauffer().catch(() => undefined);
+  }, []);
 
   const suite = (r: ReponseClub, depuis: "numero" | "scan" | "inscription") => {
     if (r.etat === "membre") setEtape({ nom: "membre", ...r });

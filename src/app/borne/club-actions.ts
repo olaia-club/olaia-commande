@@ -7,6 +7,7 @@ import {
   clubConfigure,
   creerMembre,
   envoyerCarteParSms,
+  prechaufferClub,
   recompenses,
   trouverMembre,
   trouverParCarte,
@@ -41,12 +42,14 @@ const indisponible = (e: unknown): ReponseClub => {
 
 const qr = (url: string) => QRCode.toString(url, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#541f09", light: "#0000" } });
 
-const reponse = async ({ membre, wallet }: CarteTrouvee, nouveau: boolean): Promise<ReponseClub> => ({
+/** Lancé en même temps que la recherche de la carte, et non après. Sans la liste, la carte reste utilisable. */
+const lesRecompenses = () => recompenses().catch((): RecompenseClub[] => []);
+
+const reponse = async ({ membre, wallet }: CarteTrouvee, nouveau: boolean, liste = lesRecompenses()): Promise<ReponseClub> => ({
   etat: "membre",
   membre,
   nouveau,
-  // Sans la liste des récompenses, la carte reste utilisable.
-  recompenses: membre.mode === "points" ? await recompenses().catch(() => []) : [],
+  recompenses: membre.mode === "points" ? await liste : [],
   qrWallet: nouveau && wallet.url ? await qr(wallet.url).catch(() => null) : null,
   carteParSms: wallet.parSms,
 });
@@ -57,8 +60,9 @@ export async function chercherMembre(chiffres: string): Promise<ReponseClub> {
   const telephone = telephoneClub(String(chiffres ?? ""));
   if (!telephone) return { etat: "invalide", message: NUMERO };
   try {
+    const liste = lesRecompenses();
     const carte = await trouverMembre(telephone);
-    return carte ? await reponse(carte, false) : { etat: "inconnu" };
+    return carte ? await reponse(carte, false, liste) : { etat: "inconnu" };
   } catch (e) {
     return indisponible(e);
   }
@@ -69,11 +73,17 @@ export async function chercherParScan(lu: string): Promise<ReponseClub> {
   const valeur = valeurScan(String(lu ?? ""));
   if (!valeur) return { etat: "invalide", message: "Ce QR code n'est pas une carte du Club." };
   try {
+    const liste = lesRecompenses();
     const carte = await trouverParCarte(valeur);
-    return carte ? await reponse(carte, false) : { etat: "invalide", message: "Carte introuvable. Tape ton numéro à la place." };
+    return carte ? await reponse(carte, false, liste) : { etat: "invalide", message: "Carte introuvable. Tape ton numéro à la place." };
   } catch (e) {
     return indisponible(e);
   }
+}
+
+/** Appelée à l'ouverture de l'écran Club : la recherche qui suit est plus rapide. */
+export async function prechauffer(): Promise<void> {
+  await prechaufferClub();
 }
 
 export async function inscrireMembre(chiffres: string, prenom: string, optInSms: boolean): Promise<ReponseClub> {
