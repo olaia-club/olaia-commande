@@ -109,7 +109,7 @@ export function CarteBorne({
       <div className="flex min-w-0 flex-1 bg-marron text-creme">
         {/* Catégories */}
         <nav
-          className="flex w-[220px] shrink-0 flex-col gap-2 overflow-y-auto px-5 py-6"
+          className="flex w-[196px] shrink-0 flex-col gap-2 overflow-y-auto px-4 py-6 min-[1150px]:w-[220px] min-[1150px]:px-5"
           aria-label="Catégories"
         >
           <p className="flex items-center gap-3 px-1 pb-4 text-xs font-medium tracking-[0.14em] text-accent uppercase">
@@ -131,7 +131,7 @@ export function CarteBorne({
                   .get(c.id)
                   ?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className={`min-h-[56px] rounded-full border px-5 py-3 text-left font-serif text-2xl leading-tight transition-colors duration-400 ${
+              className={`min-h-[56px] rounded-[28px] border px-5 py-3 text-left font-serif text-xl leading-tight min-[1150px]:text-2xl transition-colors duration-400 ${
                 active === c.id
                   ? "border-creme bg-creme text-marron"
                   : "border-creme/30 active:bg-creme/10"
@@ -145,7 +145,7 @@ export function CarteBorne({
         {/* Plats */}
         <div
           ref={zone}
-          className="min-w-0 flex-1 overflow-y-auto overscroll-contain px-8 pb-10"
+          className="min-w-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-10 min-[1150px]:px-8"
         >
           {categories.map((c) => (
             <section
@@ -167,7 +167,7 @@ export function CarteBorne({
                 />
               )}
               <h2 className="font-serif text-5xl font-light">{c.nom}</h2>
-              <ul className="mt-5 grid grid-cols-3 gap-5">
+              <ul className="mt-5 grid grid-cols-3 gap-4 min-[1150px]:gap-5">
                 {plats
                   .filter((p) => p.categories.includes(c.id))
                   // Les produits mis en avant dans le back-office passent en tête de leur catégorie.
@@ -211,7 +211,7 @@ export function CarteBorne({
                           type="button"
                           aria-label={`Ajouter ${p.nom}`}
                           onClick={() => ajouterDirect(p, c.nom)}
-                          className="pointer-events-auto absolute right-3 bottom-3 flex size-14 items-center justify-center rounded-full bg-marron text-3xl text-papier shadow-lg ring-4 ring-creme/70 transition-transform duration-300 ease-(--ease-olaia) active:scale-90"
+                          className="pointer-events-auto absolute right-2.5 bottom-2.5 flex size-12 items-center justify-center rounded-full bg-marron text-2xl text-papier shadow-lg ring-4 ring-creme/70 transition-transform duration-300 ease-(--ease-olaia) active:scale-90"
                         >
                           +
                         </button>
@@ -225,7 +225,7 @@ export function CarteBorne({
       </div>
 
       {/* Commande en cours */}
-      <aside className="flex w-[300px] shrink-0 flex-col bg-creme px-6 py-6">
+      <aside className="flex w-[272px] shrink-0 flex-col bg-creme px-5 py-6 min-[1150px]:w-[300px] min-[1150px]:px-6">
         <h2 className="font-serif text-4xl">Ta commande</h2>
         <p className="mt-1 text-sm font-semibold tracking-wide text-marron-doux">
           <span
@@ -342,12 +342,12 @@ export function CarteBorne({
           {panier.nbArticles ? (
             <Link
               href="/borne/panier"
-              className="mt-4 flex h-[72px] items-center justify-center rounded-none bg-marron text-lg font-medium uppercase tracking-[0.14em] text-papier active:bg-marron-fonce"
+              className="mt-4 flex h-[72px] items-center justify-center rounded-none bg-marron px-3 text-center text-base font-medium whitespace-nowrap uppercase tracking-[0.1em] min-[1150px]:text-lg min-[1150px]:tracking-[0.14em] text-papier active:bg-marron-fonce"
             >
               Valider ma commande
             </Link>
           ) : (
-            <p className="mt-4 flex h-[72px] items-center justify-center rounded-none bg-marron/15 text-lg font-medium uppercase tracking-[0.14em] text-marron-doux">
+            <p className="mt-4 flex h-[72px] items-center justify-center rounded-none bg-marron/15 px-3 text-center text-base font-medium whitespace-nowrap uppercase tracking-[0.1em] min-[1150px]:text-lg min-[1150px]:tracking-[0.14em] text-marron-doux">
               Choisis un produit
             </p>
           )}
