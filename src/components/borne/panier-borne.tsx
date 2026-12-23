@@ -96,6 +96,7 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
                   proposition={petitPlus}
                   ajouter={(p) => panier.ajouter({ platId: p.id, nom: p.nom, photo: p.photo, prixBase: p.prix, choix: [] }, 1)}
                   nonMerci={() => panier.refuser(petitPlus.type)}
+                  club={clubConfigure}
                 />
               </li>
             )}

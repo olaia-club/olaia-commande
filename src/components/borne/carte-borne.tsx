@@ -40,10 +40,13 @@ export function CarteBorne({
   catalogue,
   exemple = false,
   fiches = {},
+  club = false,
 }: {
   catalogue: Catalogue;
   exemple?: boolean;
   fiches?: Record<string, Fiche>;
+  /** Club relié à FIMIO. */
+  club?: boolean;
 }) {
   const { categories, plats, options } = catalogue;
   const panier = usePanier();
@@ -407,6 +410,7 @@ export function CarteBorne({
             setAvecCa(null);
           }}
           fermer={fermerAvecCa}
+          club={club}
         />
       )}
     </div>
