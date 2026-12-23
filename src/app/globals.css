@@ -51,12 +51,34 @@
   background: var(--color-creme);
   user-select: none;
   -webkit-user-select: none;
+  isolation: isolate;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
   touch-action: manipulation;
 }
 
+/* Grain argentique du site, sur toute l'appli iPad. */
+.borne::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: url(/brand/site/grain.png);
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+}
+/* Jauge de points du Club : elle se remplit (1,4 s, comme le site). */
+@keyframes borne-jauge {
+  from {
+    transform: scaleX(0);
+  }
+}
+.borne-jauge {
+  transform-origin: left;
+  animation: borne-jauge 1.4s var(--ease-olaia, ease-out) 200ms both;
+}
 /* Accueil : la photo avance lentement, comme une vidéo. */
 @keyframes borne-derive {
   from {
@@ -132,7 +154,8 @@
   .borne-monte,
   .borne-pop,
   .borne-arrive,
-  .borne-tampon {
+  .borne-tampon,
+  .borne-jauge {
     animation: none;
   }
   .borne-confetti {

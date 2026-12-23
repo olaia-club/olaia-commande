@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -18,6 +20,21 @@ import { PhotoPlat } from "./photo-plat";
 import { AvecCa } from "./suggestions";
 
 /** La carte de la borne : catégories, plats et commande en cours. */
+/** Pictos du site Olaía, choisis d'après le nom de la catégorie (la carte viendra de Zelty). */
+function pictoCategorie(nom: string): string | null {
+  const n = nom.toLowerCase();
+  if (/glac|iced|frapp/.test(n)) return "/brand/site/picto-iced-creme.svg";
+  if (/caf|coffee|boisson chaude|th[ée]/.test(n))
+    return "/brand/site/picto-cup-creme.svg";
+  if (/jus|smoothie|limonade|soft/.test(n))
+    return "/brand/site/picto-jus-creme.svg";
+  if (/manger|bowl|bagel|sal[ée]|toast|brunch/.test(n))
+    return "/brand/site/picto-bowl-creme.svg";
+  if (/douceur|sucr|g[âa]teau|dessert|p[âa]tisserie/.test(n))
+    return "/brand/site/picto-o-creme.svg";
+  return null;
+}
+
 export function CarteBorne({
   catalogue,
   exemple = false,
@@ -140,6 +157,15 @@ export function CarteBorne({
               }}
               className="pt-8 first:pt-7"
             >
+              {pictoCategorie(c.nom) && (
+                <Image
+                  src={pictoCategorie(c.nom)!}
+                  alt=""
+                  width={44}
+                  height={37}
+                  className="mb-3 h-9 w-auto"
+                />
+              )}
               <h2 className="font-serif text-5xl font-light">{c.nom}</h2>
               <ul className="mt-5 grid grid-cols-3 gap-5">
                 {plats
@@ -211,7 +237,9 @@ export function CarteBorne({
               : "Vide pour l'instant"}
           </span>
         </p>
-        <ul className="mt-4 min-h-0 flex-1 divide-y divide-trait overflow-y-auto overscroll-contain">
+        <ul
+          className={`mt-4 min-h-0 flex-1 divide-y divide-trait overflow-y-auto overscroll-contain ${panier.nbArticles ? "" : "hidden"}`}
+        >
           {panier.lignes.map((l) => (
             <li key={l.cle} className="borne-arrive py-3">
               <div className="flex items-center gap-3">
@@ -287,6 +315,20 @@ export function CarteBorne({
             </li>
           ))}
         </ul>
+        {!panier.nbArticles && (
+          <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 text-center">
+            <Image
+              src="/brand/site/board-cups-chocolat.svg"
+              alt=""
+              width={200}
+              height={60}
+              className="w-[200px]"
+            />
+            <p className="font-serif text-xl text-marron-doux italic">
+              Choisis ton premier café.
+            </p>
+          </div>
+        )}
         <div className="mt-4 border-t border-trait pt-4">
           <div className="flex items-baseline justify-between">
             <span className="text-base font-semibold">Total</span>

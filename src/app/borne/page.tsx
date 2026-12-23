@@ -27,7 +27,7 @@ export default async function AccueilBorne() {
       <div className="absolute inset-0 bg-gradient-to-t from-marron-fonce/85 via-marron-fonce/35 to-marron-fonce/30" />
 
       <div className="relative flex h-full flex-col justify-between p-14">
-        <Image src="/brand/olaia-logo-complet-creme.svg" alt="Olaía, good coffee, good vibes" width={210} height={114} priority className="h-[114px] w-auto self-start" />
+        <Image src="/brand/site/logo-olaia-tagline-creme.svg" alt="Olaía, good coffee, good vibes" width={210} height={114} priority className="h-[114px] w-auto self-start" />
 
         <div>
           <div className="mb-10">

@@ -12,7 +12,7 @@ export function Entete() {
 
   return (
     <header className="flex h-[88px] shrink-0 items-center justify-between bg-marron px-10 text-creme">
-      <Image src="/brand/olaia-logo-creme.svg" alt="Olaía" width={100} height={50} className="h-10 w-auto" priority />
+      <Image src="/brand/site/logo-surf-creme.svg" alt="Olaía" width={98} height={60} className="h-[60px] w-auto" priority />
       <button
         type="button"
         onClick={() => {

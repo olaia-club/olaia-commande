@@ -53,7 +53,7 @@ export default function Merci() {
       )}
       <div className="flex min-h-0 flex-1">
         <section className="flex flex-1 flex-col justify-center px-16">
-          <Image src="/brand/olaia-logo-marron.svg" alt="Olaía" width={151} height={60} className="h-[60px] w-auto self-start" />
+          <Image src="/brand/site/logo-surf-chocolat.svg" alt="Olaía" width={147} height={90} className="h-[90px] w-auto self-start" />
           <p className="borne-monte mt-10 text-sm font-medium tracking-[0.14em] text-marron-doux uppercase">C&apos;est parti, on s&apos;en occupe</p>
           <h1 className="borne-monte mt-3 font-serif text-[88px] leading-[0.95] font-light tracking-[-0.025em]">
             Merci{prenom ? <> <em>{prenom}</em></> : null}&nbsp;!

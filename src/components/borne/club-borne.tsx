@@ -306,14 +306,15 @@ function CarteMembre({
         {titre}
       </h2>
       <p className="mt-2 text-lg text-marron-doux">{nouveau ? "Ta carte du Club est créée." : "On a retrouvé ta carte du Club."}</p>
-      <div className="mt-7 flex w-full items-center gap-6 rounded-3xl bg-sable/70 px-8 py-6 text-left">
+      <div className="mt-7 w-full rounded-3xl bg-[url(/brand/site/zellige.jpg)] bg-cover bg-center p-4">
+      <div className="flex w-full items-center gap-6 rounded-2xl bg-marron px-8 py-6 text-left text-creme shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)]">
         <div className="min-w-0 flex-1">
-          <p className="text-base font-semibold text-marron-doux">{membre.mode === "cagnotte" ? "Ta cagnotte" : "Tes points"}</p>
-          <p className="font-serif text-7xl leading-none">{membre.mode === "cagnotte" ? prixEuro(membre.solde / 100) : membre.solde}</p>
+          <p className="text-sm font-medium tracking-[0.14em] text-accent uppercase">{membre.mode === "cagnotte" ? "Ta cagnotte" : "Tes points"}</p>
+          <p className="mt-1 font-serif text-7xl leading-none font-light">{membre.mode === "cagnotte" ? prixEuro(membre.solde / 100) : membre.solde}</p>
           {prochaine && (
             <>
-              <div className="mt-5 h-3 overflow-hidden rounded-full bg-papier" aria-hidden>
-                <div className="h-full rounded-full bg-marron" style={{ width: `${Math.min(100, (membre.solde / prochaine.cout) * 100)}%` }} />
+              <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-creme/20" aria-hidden>
+                <div className="borne-jauge h-full rounded-full bg-accent" style={{ width: `${Math.min(100, (membre.solde / prochaine.cout) * 100)}%` }} />
               </div>
               <p className="mt-2 text-base">
                 Encore {prochaine.cout - membre.solde} points avant : <span className="font-semibold">{prochaine.nom}</span>
@@ -335,6 +336,7 @@ function CarteMembre({
             <figcaption className="text-center text-sm leading-snug">Scanne avec ton téléphone pour l&apos;ajouter à ton Wallet</figcaption>
           </figure>
         )}
+      </div>
       </div>
       {carteParSms && (
         <div className="mt-4 flex h-14 w-full items-center justify-center">
