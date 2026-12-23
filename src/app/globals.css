@@ -58,6 +58,18 @@
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
   touch-action: manipulation;
+  /* Les fenêtres (position fixed) se calent sur l'appli et non sur l'écran
+     CSS d'iPadOS, dont la hauteur est parfois fausse en mode écran d'accueil. */
+  transform: translateZ(0);
+}
+
+/* Fond des fenêtres : laisse libre la barre d'état et défile si la fenêtre
+   est plus haute que l'écran, au lieu de couper le haut et le bas. */
+.borne-voile {
+  padding: max(env(safe-area-inset-top), 16px) max(env(safe-area-inset-right), 16px) max(env(safe-area-inset-bottom), 16px)
+    max(env(safe-area-inset-left), 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* Grain argentique du site, sur toute l'appli iPad. */

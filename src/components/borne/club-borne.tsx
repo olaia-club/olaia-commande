@@ -105,12 +105,12 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-marron-fonce/40 backdrop-blur-[2px]" onClick={debut ? undefined : fermer}>
+    <div className="borne-voile fixed inset-0 z-40 flex justify-center bg-marron-fonce/40 backdrop-blur-[2px]" onClick={debut ? undefined : fermer}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="club-titre"
-        className={`relative flex w-[620px] flex-col items-center rounded-[32px] bg-papier px-12 text-center ${debut ? "pt-6 pb-4" : "pt-12 pb-10"}`}
+        className={`relative my-auto flex w-[660px] shrink-0 flex-col items-center rounded-[32px] bg-papier px-12 text-center ${debut ? "pt-6 pb-3" : "pt-12 pb-10"}`}
         onClick={(e) => e.stopPropagation()}
       >
         <button type="button" onClick={fermer} aria-label="Fermer" className="absolute top-5 right-5 flex size-14 items-center justify-center rounded-full text-3xl active:bg-sable">
@@ -123,7 +123,7 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
               {debut ? "Tu as la carte Club ?" : "Club Olaía"}
             </h2>
             {debut && <p className="mt-1 text-lg text-marron-doux">Ton numéro, et ta commande te rapporte des points.</p>}
-            <div role="tablist" aria-label="Comment retrouver ta carte" className="mt-5 grid w-full grid-cols-2 rounded-none bg-creme p-1.5">
+            <div role="tablist" aria-label="Comment retrouver ta carte" className="mt-4 grid w-full grid-cols-2 rounded-none bg-creme p-1.5">
               {(
                 [
                   ["numero", "Mon numéro"],
@@ -156,10 +156,10 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
 
         {etape.nom === "numero" && (
           <>
-            <p aria-live="polite" className="mt-5 flex h-16 w-full items-center justify-center rounded-2xl bg-creme font-serif text-4xl tracking-wide">
+            <p aria-live="polite" className="mt-4 flex h-14 w-full items-center justify-center rounded-2xl bg-creme font-serif text-4xl tracking-wide">
               {chiffres ? telephoneLisible(chiffres) : <span className="text-marron-doux/60">06 __ __ __ __</span>}
             </p>
-            <p role="alert" className="mt-2 h-6 text-base font-semibold text-marron">
+            <p role="alert" className="mt-1 h-6 text-base font-semibold text-marron">
               {etape.message}
             </p>
             <Pave
@@ -173,7 +173,7 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
               type="button"
               disabled={chiffres.length !== 10 || enCours}
               onClick={() => demarrer(async () => suite(await chercherMembre(chiffres), "numero"))}
-              className="mt-6 flex h-[76px] w-full items-center justify-center rounded-none bg-marron text-lg font-medium uppercase tracking-[0.14em] text-papier active:bg-marron-fonce disabled:opacity-35"
+              className="mt-4 flex h-[68px] w-full items-center justify-center rounded-none bg-marron text-lg font-medium uppercase tracking-[0.14em] text-papier active:bg-marron-fonce disabled:opacity-35"
             >
               {enCours ? "Recherche de ta carte…" : "Retrouver ma carte"}
             </button>
@@ -260,7 +260,7 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
 }
 
 function Pave({ chiffres, changer }: { chiffres: string; changer: (c: string) => void }) {
-  const touche = "flex h-[72px] items-center justify-center rounded-2xl bg-creme text-3xl font-semibold active:bg-sable disabled:opacity-35";
+  const touche = "flex h-[62px] items-center justify-center rounded-2xl bg-creme text-3xl font-semibold active:bg-sable disabled:opacity-35";
   return (
     <div className="mt-2 grid w-full grid-cols-3 gap-3">
       {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((c) => (
