@@ -60,9 +60,75 @@
 .borne-monte {
   animation: borne-monte 220ms ease-out;
 }
+/* Total, quantités, numéro : un petit rebond quand la valeur change. */
+@keyframes borne-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.borne-pop {
+  display: inline-block;
+  animation: borne-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Nouvelle ligne dans « Ta commande » : elle glisse depuis la droite. */
+@keyframes borne-arrive {
+  from {
+    transform: translate3d(28px, 0, 0);
+    opacity: 0;
+  }
+}
+.borne-arrive {
+  animation: borne-arrive 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Écran de fin : le numéro arrive en grand. */
+@keyframes borne-tampon {
+  0% {
+    transform: scale(0.4) rotate(-8deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.borne-tampon {
+  animation: borne-tampon 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 150ms both;
+}
+/* Écran de fin : confettis aux couleurs Olaía. */
+@keyframes borne-confetti {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--derive, 0), 880px, 0) rotate(var(--tour, 540deg));
+    opacity: 0;
+  }
+}
+.borne-confetti {
+  animation: borne-confetti var(--duree, 2.6s) cubic-bezier(0.25, 0.6, 0.45, 1) var(--delai, 0s) both;
+}
 @media (prefers-reduced-motion: reduce) {
   .borne-derive,
-  .borne-monte {
+  .borne-monte,
+  .borne-pop,
+  .borne-arrive,
+  .borne-tampon {
     animation: none;
+  }
+  .borne-confetti {
+    display: none;
   }
 }

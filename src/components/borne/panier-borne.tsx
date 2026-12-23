@@ -106,7 +106,9 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
           <p className="text-base font-semibold text-marron-doux">Récapitulatif</p>
           <div className="mt-4 flex items-baseline justify-between border-b border-trait pb-4">
             <span className="text-lg font-semibold">Total</span>
-            <span className="font-serif text-6xl">{prixEuro(panier.total)}</span>
+            <span key={panier.total} className="borne-pop origin-right font-serif text-6xl">
+              {prixEuro(panier.total)}
+            </span>
           </div>
           <p className="mt-2 text-right text-sm text-marron-doux">TVA incluse</p>
 

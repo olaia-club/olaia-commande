@@ -114,7 +114,7 @@ export function CarteBorne({ catalogue, exemple = false, fiches = {} }: { catalo
                 .sort((a, b) => Number(!!fiches[b.id]?.misEnAvant) - Number(!!fiches[a.id]?.misEnAvant))
                 .map((p) => (
                   <li key={p.id} className="relative">
-                    <button type="button" onClick={() => setOuvert({ plat: p, categorie: c.nom })} className="block w-full text-left">
+                    <button type="button" onClick={() => setOuvert({ plat: p, categorie: c.nom })} className="block w-full text-left transition-transform duration-150 active:scale-[0.97]">
                       <span className="relative block">
                         <PhotoPlat src={p.photo} alt={p.nom} className="aspect-[4/3] w-full rounded-[20px]" />
                         {fiches[p.id]?.misEnAvant && (
@@ -130,7 +130,7 @@ export function CarteBorne({ catalogue, exemple = false, fiches = {} }: { catalo
                         type="button"
                         aria-label={`Ajouter ${p.nom}`}
                         onClick={() => ajouterDirect(p, c.nom)}
-                        className="pointer-events-auto absolute right-3 bottom-3 flex size-14 items-center justify-center rounded-full bg-marron text-3xl text-papier shadow-lg ring-4 ring-papier/70 active:scale-95"
+                        className="pointer-events-auto absolute right-3 bottom-3 flex size-14 items-center justify-center rounded-full bg-marron text-3xl text-papier shadow-lg ring-4 ring-papier/70 transition-transform duration-150 active:scale-90"
                       >
                         +
                       </button>
@@ -145,10 +145,14 @@ export function CarteBorne({ catalogue, exemple = false, fiches = {} }: { catalo
       {/* Commande en cours */}
       <aside className="flex w-[300px] shrink-0 flex-col border-l border-trait bg-papier/60 px-6 py-6">
         <h2 className="font-serif text-4xl">Ta commande</h2>
-        <p className="mt-1 text-sm font-semibold tracking-wide text-marron-doux">{panier.nbArticles ? articles(panier.nbArticles) : "Vide pour l'instant"}</p>
+        <p className="mt-1 text-sm font-semibold tracking-wide text-marron-doux">
+          <span key={panier.nbArticles} className={panier.nbArticles ? "borne-pop" : undefined}>
+            {panier.nbArticles ? articles(panier.nbArticles) : "Vide pour l'instant"}
+          </span>
+        </p>
         <ul className="mt-4 min-h-0 flex-1 divide-y divide-trait overflow-y-auto overscroll-contain">
           {panier.lignes.map((l) => (
-            <li key={l.cle} className="py-3">
+            <li key={l.cle} className="borne-arrive py-3">
               <div className="flex items-center gap-3">
                 <PhotoPlat src={l.photo} alt="" className="size-14 shrink-0 rounded-xl" />
                 <div className="min-w-0 flex-1">
@@ -172,7 +176,11 @@ export function CarteBorne({ catalogue, exemple = false, fiches = {} }: { catalo
                       "−"
                     )}
                   </button>
-                  <span className="w-8 text-center text-lg font-semibold">{l.quantite}</span>
+                  <span className="w-8 text-center text-lg font-semibold">
+                    <span key={l.quantite} className="borne-pop">
+                      {l.quantite}
+                    </span>
+                  </span>
                   <button
                     type="button"
                     aria-label={`Un ${l.nom} de plus`}
@@ -191,7 +199,9 @@ export function CarteBorne({ catalogue, exemple = false, fiches = {} }: { catalo
         <div className="mt-4 border-t border-trait pt-4">
           <div className="flex items-baseline justify-between">
             <span className="text-base font-semibold">Total</span>
-            <span className="font-serif text-5xl">{prixEuro(panier.total)}</span>
+            <span key={panier.total} className="borne-pop origin-right font-serif text-5xl">
+              {prixEuro(panier.total)}
+            </span>
           </div>
           {panier.nbArticles ? (
             <Link href="/borne/panier" className="mt-4 flex h-[72px] items-center justify-center rounded-full bg-marron text-xl font-semibold text-papier active:bg-marron-fonce">
