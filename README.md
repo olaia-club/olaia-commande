@@ -40,6 +40,7 @@ Ce n'est pas une borne : c'est un logiciel en ligne (SaaS) qu'on ouvre sur l'iPa
 | Écran | Adresse | État |
 | --- | --- | --- |
 | Accueil (vidéo ou photo surf) | `/borne` | fait |
+| Club juste après « Commander » : numéro ou carte Wallet, ou « Continuer sans le Club » (sauté si FIMIO n'est pas relié) | `/borne/club` | fait, lit FIMIO |
 | Carte, fiche produit, commande en cours | `/borne/carte` | fait, lit Zelty |
 | Panier, sur place ou à emporter | `/borne/panier` | fait |
 | Club Olaía : numéro ou QR de la carte Wallet, inscription, points, carte Wallet (QR ou SMS) | `/borne/panier` | fait, lit FIMIO |
