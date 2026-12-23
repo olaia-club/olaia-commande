@@ -7,6 +7,7 @@ import type { Proposition } from "@/lib/vente/suggestions";
 import type { Plat } from "@/lib/zelty/lecture";
 
 import { prix } from "./format";
+import { suivre } from "./suivi";
 import { PhotoPlat } from "./photo-plat";
 
 /**
@@ -30,6 +31,10 @@ export function AvecCa({
   club?: boolean;
 }) {
   const [ajoutes, setAjoutes] = useState<string[]>([]);
+
+  useEffect(() => {
+    suivre("avec_ca_vu", { cible: proposition.titre });
+  }, [proposition.titre]);
 
   // Part toute seule : 8 s sans réponse, ou 1,5 s après un ajout.
   useEffect(() => {
@@ -56,6 +61,7 @@ export function AvecCa({
                   type="button"
                   disabled={pris}
                   onClick={() => {
+                    suivre("avec_ca_pris", { cible: p.nom, valeur: p.prix });
                     ajouter(p);
                     setAjoutes((a) => [...a, p.id]);
                   }}
@@ -73,7 +79,10 @@ export function AvecCa({
         </ul>
         <button
           type="button"
-          onClick={nonMerci}
+          onClick={() => {
+            if (!ajoutes.length) suivre("avec_ca_refuse", { cible: proposition.titre });
+            nonMerci();
+          }}
           className="mt-6 h-14 rounded-none px-8 text-lg font-medium uppercase tracking-[0.14em] text-marron-doux ring-1 ring-trait active:bg-sable"
         >
           {ajoutes.length ? "C'est tout" : "Non merci"}
@@ -110,18 +119,34 @@ export function PetitPlus({
   nonMerci: () => void;
   club?: boolean;
 }) {
+  useEffect(() => {
+    suivre("petit_plus_vu", { cible: proposition.titre });
+  }, [proposition.titre]);
+
   return (
     <section aria-label={proposition.titre} className="mt-2 rounded-[28px] bg-sable/60 p-5">
       <div className="flex items-center justify-between">
         <h2 className="font-serif text-3xl">{proposition.titre}</h2>
-        <button type="button" onClick={nonMerci} className="h-12 rounded-none px-4 text-base font-medium uppercase tracking-[0.14em] text-marron-doux active:bg-sable">
+        <button
+          type="button"
+          onClick={() => {
+            suivre("petit_plus_refuse", { cible: proposition.titre });
+            nonMerci();
+          }}
+          className="h-12 rounded-none px-4 text-base font-medium uppercase tracking-[0.14em] text-marron-doux active:bg-sable">
           Non merci
         </button>
       </div>
       <ul className="mt-3 grid grid-cols-3 gap-3">
         {proposition.plats.map((p) => (
           <li key={p.id}>
-            <button type="button" onClick={() => ajouter(p)} className="flex min-h-[84px] w-full items-center gap-3 rounded-2xl bg-papier p-2 pr-3 text-left active:bg-creme">
+            <button
+              type="button"
+              onClick={() => {
+                suivre("petit_plus_pris", { cible: p.nom, valeur: p.prix });
+                ajouter(p);
+              }}
+              className="flex min-h-[84px] w-full items-center gap-3 rounded-2xl bg-papier p-2 pr-3 text-left active:bg-creme">
               <PhotoPlat src={p.photo} alt="" className="size-[68px] shrink-0 rounded-xl" />
               <span className="min-w-0 flex-1">
                 <span className="line-clamp-2 block font-serif text-xl leading-tight">{p.nom}</span>

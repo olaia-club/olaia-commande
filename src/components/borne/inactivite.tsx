@@ -41,7 +41,7 @@ export function Inactivite() {
         return;
       }
       setRestant(null);
-      vider();
+      vider("inactivite");
       router.replace("/borne");
     }, 500);
     return () => {

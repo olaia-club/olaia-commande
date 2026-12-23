@@ -18,7 +18,7 @@ export function Entete() {
   const [confirmer, setConfirmer] = useState(false);
   const recommencer = () => {
     setConfirmer(false);
-    vider();
+    vider("recommencer");
     router.replace("/borne");
   };
 
