@@ -13,6 +13,8 @@ export type MembreClub = {
   /** Mode points : solde en points. Mode cagnotte : solde en centimes. */
   mode: "points" | "cagnotte";
   solde: number;
+  /** La récompense la plus proche, pas encore atteinte (mode points). */
+  prochaine?: { nom: string; manque: number } | null;
 };
 
 export type RecompenseClub = { id: string; nom: string; cout: number };

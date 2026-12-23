@@ -9,10 +9,10 @@ import { prix } from "./format";
 import { PhotoPlat } from "./photo-plat";
 
 /**
- * « Avec ça ? » : juste après un ajout, une bande en bas de l'écran propose
- * 1 à 3 produits qui vont avec, ajoutables d'un geste. Elle ne bloque rien :
- * le client peut continuer à toucher la carte, et elle part seule au bout de
- * 8 secondes. « Non merci » : plus de proposition de ce type pour la commande.
+ * « Avec ça ? » : juste après un ajout, une fenêtre au milieu de l'écran
+ * propose 1 à 3 produits qui vont avec, ajoutables d'un geste. Toucher à côté
+ * la ferme, et elle part seule au bout de 8 secondes. « Non merci » : plus de
+ * proposition de ce type pour la commande.
  */
 export function AvecCa({
   proposition,
@@ -34,23 +34,20 @@ export function AvecCa({
   }, [ajoutes.length, fermer]);
 
   return (
-    // Au-dessus de la carte, sans couvrir « Ta commande » ni « Valider ma commande ».
-    <div className="pointer-events-none fixed bottom-0 left-0 right-[300px] z-30 px-5 pb-5">
+    <div className="borne-voile fixed inset-0 z-40 flex justify-center bg-marron-fonce/40 backdrop-blur-[2px]" onClick={fermer}>
       <section
+        role="dialog"
+        aria-modal="true"
         aria-label={proposition.titre}
-        className="borne-monte pointer-events-auto rounded-[28px] bg-papier p-4 pt-3 pl-6 shadow-[0_18px_50px_-12px_rgb(63_23_7/0.45)] ring-1 ring-trait"
+        className="borne-monte my-auto w-[760px] shrink-0 rounded-[32px] bg-papier p-8 text-center shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between">
-          <h2 className="font-serif text-3xl">{proposition.titre}</h2>
-          <button type="button" onClick={nonMerci} className="h-12 shrink-0 rounded-none px-5 text-lg font-medium uppercase tracking-[0.14em] text-marron-doux active:bg-sable">
-            {ajoutes.length ? "C'est tout" : "Non merci"}
-          </button>
-        </div>
-        <ul className="mt-2 flex gap-3">
+        <h2 className="font-serif text-5xl">{proposition.titre}</h2>
+        <ul className="mt-6 flex justify-center gap-4">
           {proposition.plats.map((p) => {
             const pris = ajoutes.includes(p.id);
             return (
-              <li key={p.id} className="min-w-0 flex-1">
+              <li key={p.id} className="w-[220px]">
                 <button
                   type="button"
                   disabled={pris}
@@ -58,18 +55,23 @@ export function AvecCa({
                     ajouter(p);
                     setAjoutes((a) => [...a, p.id]);
                   }}
-                  className="flex h-[88px] w-full items-center gap-3 rounded-2xl bg-creme p-2 pr-3 text-left active:bg-sable disabled:bg-sable"
+                  className="flex w-full flex-col items-center gap-3 rounded-2xl bg-creme p-3 pb-4 active:bg-sable disabled:bg-sable"
                 >
-                  <PhotoPlat src={p.photo} alt="" className="size-[72px] shrink-0 rounded-xl" />
-                  <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 block font-serif text-xl leading-tight">{p.nom}</span>
-                    <span className="mt-0.5 block text-base font-semibold">{pris ? "Ajouté ✓" : `+ ${prix(p.prix)} €`}</span>
-                  </span>
+                  <PhotoPlat src={p.photo} alt="" className="aspect-square w-full rounded-xl" />
+                  <span className="line-clamp-2 block min-h-[2lh] font-serif text-2xl leading-tight">{p.nom}</span>
+                  <span className="flex h-12 w-full items-center justify-center bg-marron text-lg font-medium tracking-[0.08em] text-papier">{pris ? "Ajouté ✓" : `Ajouter · ${prix(p.prix)} €`}</span>
                 </button>
               </li>
             );
           })}
         </ul>
+        <button
+          type="button"
+          onClick={nonMerci}
+          className="mt-6 h-14 rounded-none px-8 text-lg font-medium uppercase tracking-[0.14em] text-marron-doux ring-1 ring-trait active:bg-sable"
+        >
+          {ajoutes.length ? "C'est tout" : "Non merci"}
+        </button>
       </section>
     </div>
   );

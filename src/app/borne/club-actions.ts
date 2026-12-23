@@ -45,14 +45,23 @@ const qr = (url: string) => QRCode.toString(url, { type: "svg", margin: 0, error
 /** Lancé en même temps que la recherche de la carte, et non après. Sans la liste, la carte reste utilisable. */
 const lesRecompenses = () => recompenses().catch((): RecompenseClub[] => []);
 
-const reponse = async ({ membre, wallet }: CarteTrouvee, nouveau: boolean, liste = lesRecompenses()): Promise<ReponseClub> => ({
-  etat: "membre",
-  membre,
-  nouveau,
-  recompenses: membre.mode === "points" ? await liste : [],
-  qrWallet: nouveau && wallet.url ? await qr(wallet.url).catch(() => null) : null,
-  carteParSms: wallet.parSms,
-});
+/** La récompense la moins chère que le solde n'atteint pas encore. */
+const prochaine = (membre: MembreClub, liste: RecompenseClub[]) => {
+  const r = liste.filter((x) => x.cout > membre.solde).sort((a, b) => a.cout - b.cout)[0];
+  return r ? { nom: r.nom, manque: r.cout - membre.solde } : null;
+};
+
+const reponse = async ({ membre, wallet }: CarteTrouvee, nouveau: boolean, liste = lesRecompenses()): Promise<ReponseClub> => {
+  const recompenses = membre.mode === "points" ? await liste : [];
+  return {
+    etat: "membre",
+    membre: { ...membre, prochaine: membre.mode === "points" ? prochaine(membre, recompenses) : null },
+    nouveau,
+    recompenses,
+    qrWallet: nouveau && wallet.url ? await qr(wallet.url).catch(() => null) : null,
+    carteParSms: wallet.parSms,
+  };
+};
 
 const NUMERO = "Un numéro de portable en 06 ou 07, sur 10 chiffres.";
 

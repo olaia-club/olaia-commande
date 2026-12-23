@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
+  monteeEnGamme,
   suggestionsApresAjout,
   type Proposition,
 } from "@/lib/vente/suggestions";
@@ -356,10 +357,16 @@ export function CarteBorne({
 
       {ouvert && (
         <FicheProduit
+          key={ouvert.plat.id}
           plat={ouvert.plat}
           categorie={ouvert.categorie}
           allergenes={fiches[ouvert.plat.id]?.allergenes ?? null}
           groupes={groupesDe(ouvert.plat)}
+          montee={monteeEnGamme(catalogue, ouvert.plat)}
+          onMontee={() => {
+            const m = monteeEnGamme(catalogue, ouvert.plat);
+            if (m) setOuvert({ plat: m.plat, categorie: ouvert.categorie });
+          }}
           onFermer={() => setOuvert(null)}
           onAjouter={(choix, quantite) => {
             panier.ajouter(
