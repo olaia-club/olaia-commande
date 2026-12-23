@@ -59,7 +59,9 @@ export function AvecCa({
                 >
                   <PhotoPlat src={p.photo} alt="" className="aspect-square w-full rounded-xl" />
                   <span className="line-clamp-2 block min-h-[2lh] font-serif text-2xl leading-tight">{p.nom}</span>
-                  <span className="flex h-12 w-full items-center justify-center bg-marron text-lg font-medium tracking-[0.08em] text-papier">{pris ? "Ajouté ✓" : `Ajouter · ${prix(p.prix)} €`}</span>
+                  {/* Le prix reste lisible mais discret : le bouton parle d'envie, pas d'argent. */}
+                  <span className="-mt-1 block text-sm text-marron-doux">{prix(p.prix)} €</span>
+                  <span className="flex h-12 w-full items-center justify-center bg-marron text-lg font-medium uppercase tracking-[0.14em] text-papier">{pris ? "Ajouté ✓" : "Je prends"}</span>
                 </button>
               </li>
             );
