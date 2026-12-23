@@ -53,8 +53,8 @@ export function Inactivite() {
   if (surAccueil || restant == null) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-marron-fonce/45 backdrop-blur-sm" role="alertdialog" aria-modal="true" aria-labelledby="inactif-titre">
-      <div className="flex w-[440px] flex-col items-center gap-5 rounded-[28px] bg-papier p-10 text-center shadow-2xl">
+    <div className="borne-voile fixed inset-0 z-50 flex justify-center bg-marron-fonce/45 backdrop-blur-sm" role="alertdialog" aria-modal="true" aria-labelledby="inactif-titre">
+      <div className="my-auto flex w-[440px] shrink-0 flex-col items-center gap-5 rounded-[28px] bg-papier p-10 text-center shadow-2xl">
         <h2 id="inactif-titre" className="font-serif text-4xl">
           Tu es toujours là&nbsp;?
         </h2>

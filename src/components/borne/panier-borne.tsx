@@ -144,8 +144,8 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
       </div>
 
       {mode && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-marron-fonce/40 backdrop-blur-[2px]" onClick={() => setMode(null)}>
-          <div role="dialog" aria-modal="true" aria-labelledby="envoi-titre" className="flex w-[620px] flex-col items-center gap-5 rounded-[32px] bg-papier p-12 text-center" onClick={(e) => e.stopPropagation()}>
+        <div className="borne-voile fixed inset-0 z-40 flex justify-center bg-marron-fonce/40 backdrop-blur-[2px]" onClick={() => setMode(null)}>
+          <div role="dialog" aria-modal="true" aria-labelledby="envoi-titre" className="my-auto flex w-[620px] shrink-0 flex-col items-center gap-5 rounded-[32px] bg-papier p-12 text-center" onClick={(e) => e.stopPropagation()}>
             <p className="rounded-full bg-sable px-4 py-1.5 text-sm font-semibold">Caisse et paiement : pas encore reliés</p>
             <h2 id="envoi-titre" className="font-serif text-5xl leading-tight">
               Cette commande n&apos;est pas envoyée
