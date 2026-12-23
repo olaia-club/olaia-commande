@@ -100,10 +100,35 @@ export async function envoyerCarteParSms(membreId: string): Promise<void> {
   await appel(customerURL.replace(/\/customer$/, "/customerCard"), { method: "POST", body: JSON.stringify({ customerId: membreId }) });
 }
 
-/** Les récompenses du programme, de la moins chère à la plus chère. */
-export async function recompenses(): Promise<RecompenseClub[]> {
-  const { loyaltyProgramsURL } = await lesAdresses();
-  return lireRecompenses(await appel(loyaltyProgramsURL));
+/**
+ * Les récompenses du programme, de la moins chère à la plus chère. Elles sont
+ * les mêmes pour tous les clients : gardées 5 minutes, pour ne pas refaire un
+ * aller-retour FIMIO à chaque carte retrouvée.
+ */
+const DUREE_RECOMPENSES = 5 * 60_000;
+let enMemoire: { quand: number; liste: Promise<RecompenseClub[]> } | null = null;
+
+export function recompenses(): Promise<RecompenseClub[]> {
+  if (enMemoire && Date.now() - enMemoire.quand < DUREE_RECOMPENSES) return enMemoire.liste;
+  const liste = lesAdresses()
+    .then(({ loyaltyProgramsURL }) => appel(loyaltyProgramsURL))
+    .then(lireRecompenses)
+    .catch((e) => {
+      enMemoire = null; // on réessaiera au prochain appel
+      throw e;
+    });
+  enMemoire = { quand: Date.now(), liste };
+  return liste;
+}
+
+/**
+ * À l'ouverture de l'écran Club, pendant que le client tape son numéro :
+ * inscription auprès de FIMIO et récompenses, pour que la recherche n'ait plus
+ * qu'un seul appel à faire.
+ */
+export async function prechaufferClub(): Promise<void> {
+  if (!clubConfigure()) return;
+  await recompenses().catch(() => undefined);
 }
 
 /**
