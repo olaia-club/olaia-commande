@@ -110,7 +110,7 @@
 .borne-tampon {
   animation: borne-tampon 1.2s var(--ease-olaia, ease-out) 150ms both;
 }
-/* Écran de fin : confettis aux couleurs Olaía. */
+/* Écran de fin : pluie de petites planches de surf. */
 @keyframes borne-confetti {
   0% {
     transform: translate3d(0, -40px, 0) rotate(0);
