@@ -98,3 +98,21 @@ export function suggestionsPanier(catalogue: Catalogue, panierPlatIds: string[],
   }
   return null;
 }
+
+/**
+ * Montée en gamme : la version plus généreuse du même produit, si la carte en
+ * a une (« Double espresso » pour « Espresso »). Seulement un nom qui reprend
+ * le produit avec « double », « grand », « XL » ou « large » devant, dans la
+ * même catégorie, et un écart de 2 € au plus : jamais un autre produit.
+ */
+export function monteeEnGamme(catalogue: Catalogue, plat: Plat): { plat: Plat; ecart: number } | null {
+  const base = plat.nom.trim().toLowerCase();
+  const plusGenereux = (nom: string) => {
+    const n = nom.trim().toLowerCase();
+    return ["double ", "grand ", "xl ", "large "].some((avant) => n === avant + base);
+  };
+  const meilleur = catalogue.plats
+    .filter((p) => p.id !== plat.id && p.categories.some((c) => plat.categories.includes(c)) && plusGenereux(p.nom) && p.prix > plat.prix && p.prix - plat.prix <= 2)
+    .sort((a, b) => a.prix - b.prix)[0];
+  return meilleur ? { plat: meilleur, ecart: Math.round((meilleur.prix - plat.prix) * 100) / 100 } : null;
+}

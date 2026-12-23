@@ -17,10 +17,13 @@ type Props = {
   groupes: GroupeOptions[];
   onFermer: () => void;
   onAjouter: (choix: ChoixPanier[], quantite: number) => void;
+  /** La version plus généreuse du produit, si la carte en a une. */
+  montee?: { plat: Plat; ecart: number } | null;
+  onMontee?: () => void;
 };
 
 /** Fiche d'un plat : description, options lues dans Zelty, quantité. */
-export function FicheProduit({ plat, categorie, allergenes = null, groupes, onFermer, onAjouter }: Props) {
+export function FicheProduit({ plat, categorie, allergenes = null, groupes, onFermer, onAjouter, montee = null, onMontee }: Props) {
   const [choisis, setChoisis] = useState<Record<string, string[]>>({});
   const [quantite, setQuantite] = useState(1);
 
@@ -125,6 +128,17 @@ export function FicheProduit({ plat, categorie, allergenes = null, groupes, onFe
               );
             })}
           </div>
+
+          {montee && onMontee && (
+            <button
+              type="button"
+              onClick={onMontee}
+              className="mx-10 mb-1 flex h-16 shrink-0 items-center justify-between gap-4 rounded-2xl bg-sable/70 px-6 text-left active:bg-sable"
+            >
+              <span className="font-serif text-2xl">Passe au {montee.plat.nom.toLowerCase()}</span>
+              <span className="text-lg font-semibold">+ {prix(montee.ecart)} €</span>
+            </button>
+          )}
 
           <div className="flex shrink-0 items-center gap-5 border-t border-trait px-10 py-6">
             <div className="flex h-[72px] items-center rounded-none border-2 border-trait p-1.5">

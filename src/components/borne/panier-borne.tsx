@@ -111,6 +111,13 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
             </span>
           </div>
           <p className="mt-2 text-right text-sm text-marron-doux">TVA incluse</p>
+          {panier.membre?.prochaine && (
+            // Les vrais chiffres de FIMIO : solde du membre et coût de la récompense.
+            <p className="mt-4 rounded-2xl bg-papier px-5 py-4 text-base leading-snug">
+              {panier.membre.prenom}, plus que <strong className="font-semibold">{panier.membre.prochaine.manque} points</strong> avant ta récompense
+              «&nbsp;{panier.membre.prochaine.nom}&nbsp;».
+            </p>
+          )}
 
           <div className="mt-auto">
             <ClubBorne configure={clubConfigure} />
