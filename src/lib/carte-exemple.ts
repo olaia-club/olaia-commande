@@ -9,17 +9,6 @@ import type { Catalogue, GroupeOptions, Plat } from "@/lib/zelty/lecture";
 
 const groupes: GroupeOptions[] = [
   {
-    id: "taille",
-    nom: "Taille",
-    min: 1,
-    max: 1,
-    choix: [
-      { id: "s", nom: "S", supplement: 0 },
-      { id: "m", nom: "M", supplement: 0.5 },
-      { id: "l", nom: "L", supplement: 1 },
-    ],
-  },
-  {
     id: "lait",
     nom: "Lait",
     min: 1,
@@ -56,7 +45,8 @@ const groupes: GroupeOptions[] = [
 ];
 
 const photo = (nom: string) => `/borne/exemple/${nom}.jpg`;
-const LAIT = ["taille", "lait", "extras"];
+// Une seule taille chez Olaía (décidé le 23 déc. 2026).
+const LAIT = ["lait", "extras"];
 
 const plats: Plat[] = [
   // Cafés
@@ -70,8 +60,8 @@ const plats: Plat[] = [
   { id: "matcha-latte", nom: "Matcha latte", description: null, prix: 5, photo: null, categories: ["cafes"], options: LAIT },
   // Glacés
   { id: "iced-latte", nom: "Iced latte", description: "Espresso, lait froid, glaçons.", prix: 5, photo: photo("iced-latte"), categories: ["glaces"], options: LAIT },
-  { id: "iced-matcha", nom: "Iced matcha", description: null, prix: 5.5, photo: null, categories: ["glaces"], options: ["taille", "lait"] },
-  { id: "cold-brew", nom: "Cold brew", description: "Infusé à froid pendant 18 heures.", prix: 4.5, photo: null, categories: ["glaces"], options: ["taille"] },
+  { id: "iced-matcha", nom: "Iced matcha", description: null, prix: 5.5, photo: null, categories: ["glaces"], options: ["lait"] },
+  { id: "cold-brew", nom: "Cold brew", description: "Infusé à froid pendant 18 heures.", prix: 4.5, photo: null, categories: ["glaces"], options: [] },
   { id: "espresso-tonic", nom: "Espresso tonic", description: "Espresso sur tonic et glaçons.", prix: 5, photo: null, categories: ["glaces"], options: [] },
   // Jus et smoothies
   { id: "orange", nom: "Jus d'orange pressé", description: null, prix: 4.5, photo: null, categories: ["jus"], options: [] },
