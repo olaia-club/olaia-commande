@@ -20,7 +20,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#F4EEE7",
+  themeColor: "#F3EADB",
 };
 
 export default function BorneLayout({ children }: LayoutProps<"/borne">) {

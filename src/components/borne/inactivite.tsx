@@ -59,7 +59,7 @@ export function Inactivite() {
           Tu es toujours là&nbsp;?
         </h2>
         <p className="text-lg text-marron-doux">Sans réponse, on repart de zéro dans {restant}&nbsp;s.</p>
-        <button type="button" className="h-16 w-full rounded-full bg-marron text-lg font-semibold text-papier">
+        <button type="button" className="h-16 w-full rounded-none bg-marron text-lg font-medium uppercase tracking-[0.14em] text-papier">
           Je suis là
         </button>
       </div>

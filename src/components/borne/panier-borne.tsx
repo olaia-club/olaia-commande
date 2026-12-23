@@ -30,7 +30,7 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
         <Entete />
         <div className="flex flex-1 flex-col items-center justify-center gap-6">
           <h1 className="font-serif text-6xl">Ta commande est vide</h1>
-          <Link href="/borne/carte" className="flex h-[72px] items-center rounded-full bg-marron px-10 text-xl font-semibold text-papier">
+          <Link href="/borne/carte" className="flex h-[72px] items-center rounded-none bg-marron px-10 text-lg font-medium uppercase tracking-[0.14em] text-papier">
             Voir la carte
           </Link>
         </div>
@@ -48,7 +48,7 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
               <h1 className="font-serif text-6xl leading-none">Ta commande</h1>
               <p className="mt-2 text-lg text-marron-doux">{articles(panier.nbArticles)}</p>
             </div>
-            <Link href="/borne/carte" className="flex h-14 items-center gap-2 rounded-full border-2 border-trait px-6 text-base font-semibold active:bg-sable">
+            <Link href="/borne/carte" className="flex h-14 items-center gap-2 rounded-none border-2 border-trait px-6 text-base font-medium uppercase tracking-[0.14em] active:bg-sable">
               + Ajouter autre chose
             </Link>
           </div>
@@ -61,7 +61,7 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
                   <p className="font-serif text-3xl leading-tight">{l.nom}</p>
                   {l.choix.length > 0 && <p className="mt-0.5 text-base text-marron-doux">{l.choix.map((c) => c.nom).join(" · ")}</p>}
                 </div>
-                <div className="flex h-16 items-center rounded-full border-2 border-trait p-1">
+                <div className="flex h-16 items-center rounded-none border-2 border-trait p-1">
                   <button
                     type="button"
                     aria-label={l.quantite === 1 ? `Retirer ${l.nom}` : `Un ${l.nom} de moins`}
@@ -128,7 +128,7 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
-                className="flex h-[84px] items-center justify-between rounded-full bg-marron px-8 text-left text-papier active:bg-marron-fonce"
+                className="flex h-[84px] items-center justify-between rounded-none bg-marron px-8 text-left text-papier active:bg-marron-fonce"
               >
                 <span>
                   <span className="block text-xl font-semibold">{libelle}</span>
@@ -159,11 +159,11 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
                 panier.terminer({ mode, numero: null, apercu: true });
                 router.push("/borne/merci");
               }}
-              className="mt-2 flex h-16 items-center rounded-full bg-marron px-8 text-lg font-semibold text-papier active:bg-marron-fonce"
+              className="mt-2 flex h-16 items-center rounded-none bg-marron px-8 text-lg font-medium uppercase tracking-[0.14em] text-papier active:bg-marron-fonce"
             >
               Voir l&apos;écran de fin (aperçu)
             </button>
-            <button type="button" onClick={() => setMode(null)} className="flex h-16 items-center rounded-full border-2 border-trait px-8 text-lg font-semibold active:bg-sable">
+            <button type="button" onClick={() => setMode(null)} className="flex h-16 items-center rounded-none border-2 border-trait px-8 text-lg font-medium uppercase tracking-[0.14em] active:bg-sable">
               Revenir à ma commande
             </button>
           </div>

@@ -1,12 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Newsreader } from "next/font/google";
+import { DM_Sans, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 
-// Charte Olaía v5 : Newsreader pour les titres et la voix, DM Sans pour l'interface.
+// Newsreader pour les titres. Appli iPad : IBM Plex Mono, comme le site internet. Back-office : DM Sans.
 const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -27,7 +34,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${newsreader.variable} ${dmSans.variable} h-full antialiased`}>
+    <html lang="fr" className={`${newsreader.variable} ${plexMono.variable} ${dmSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-creme font-sans text-marron">{children}</body>
     </html>
   );
