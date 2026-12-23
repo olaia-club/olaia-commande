@@ -16,13 +16,18 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
   const panier = usePanier();
   const router = useRouter();
   const [mode, setMode] = useState<ModeCommande | null>(null);
-  const petitPlus = panier.catalogue
-    ? suggestionsPanier(
-        panier.catalogue,
-        panier.lignes.map((l) => l.platId),
-        panier.refuses,
-      )
-    : null;
+  // « Non merci » ici : plus de petit plus jusqu'au prochain passage au panier.
+  const [sansPetitPlus, setSansPetitPlus] = useState(false);
+  const petitPlus =
+    panier.catalogue && !sansPetitPlus
+      ? suggestionsPanier(
+          panier.catalogue,
+          panier.lignes.map((l) => l.platId),
+        )
+      : null;
+
+  // Panier gardé dans l'onglet pas encore relu : rien plutôt qu'un faux « vide ».
+  if (!panier.pret) return <Entete />;
 
   if (!panier.nbArticles) {
     return (
@@ -90,17 +95,18 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
                 <span className="w-24 text-right text-xl font-semibold">{prix(prixUnitaire(l) * l.quantite)}</span>
               </li>
             ))}
-            {petitPlus && (
-              <li className="pt-4">
-                <PetitPlus
-                  proposition={petitPlus}
-                  ajouter={(p) => panier.ajouter({ platId: p.id, nom: p.nom, photo: p.photo, prixBase: p.prix, choix: [] }, 1)}
-                  nonMerci={() => panier.refuser(petitPlus.type)}
-                  club={clubConfigure}
-                />
-              </li>
-            )}
           </ul>
+          {/* Hors de la liste qui défile : toujours visible, même avec une longue commande. */}
+          {petitPlus && (
+            <div className="shrink-0 pb-6">
+              <PetitPlus
+                proposition={petitPlus}
+                ajouter={(p) => panier.ajouter({ platId: p.id, nom: p.nom, photo: p.photo, prixBase: p.prix, choix: [] }, 1)}
+                nonMerci={() => setSansPetitPlus(true)}
+                club={clubConfigure}
+              />
+            </div>
+          )}
         </section>
 
         <aside className="flex w-[400px] shrink-0 flex-col bg-sable/70 px-8 py-8">
