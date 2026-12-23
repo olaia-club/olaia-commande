@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 import { Suspense } from "react";
 
+import { HauteurEcran } from "@/components/borne/hauteur-ecran";
 import { Inactivite } from "@/components/borne/inactivite";
 import { PanierProvider } from "@/components/borne/panier-context";
 import { AppliquerReglages } from "@/components/borne/reglages";
@@ -20,13 +21,14 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#F3EADB",
+  themeColor: "#4A2616",
 };
 
 export default function BorneLayout({ children }: LayoutProps<"/borne">) {
   return (
     <PanierProvider>
-      <div className="borne fixed inset-0 flex flex-col overflow-hidden">{children}</div>
+      <div className="borne fixed inset-x-0 top-0 flex h-[var(--hauteur-ecran,100dvh)] flex-col overflow-hidden">{children}</div>
+      <HauteurEcran />
       <Inactivite />
       <Suspense fallback={null}>
         <Reglages />

@@ -8,7 +8,7 @@ export function PhotoPlat({ src, alt, className = "" }: { src: string | null; al
   }
   return (
     <div className={`flex items-center justify-center bg-sable ${className}`} aria-hidden>
-      <Image src="/brand/olaia-o-marron.svg" alt="" width={48} height={54} className="h-[38%] w-auto opacity-25" />
+      <Image src="/brand/olaia-o-marron.svg" alt="" width={48} height={54} className="h-[34%] w-auto -translate-x-[12%] -translate-y-[6%] opacity-25" />
     </div>
   );
 }

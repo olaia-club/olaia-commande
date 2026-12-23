@@ -48,7 +48,9 @@
   --ease-olaia: cubic-bezier(0.16, 1, 0.3, 1);
   font-family: var(--font-sans);
   color: #2a1206;
-  background: var(--color-creme);
+  /* Sous la barre d'état d'iPadOS : bande chocolat, puis le fond crème. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: linear-gradient(var(--color-marron) env(safe-area-inset-top, 0px), var(--color-creme) 0);
   user-select: none;
   -webkit-user-select: none;
   isolation: isolate;
