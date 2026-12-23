@@ -43,15 +43,18 @@ export function telephoneLisible(chiffres: string): string {
 
 export function lireMembre(brut: unknown): MembreClub | null {
   const b = objet(brut);
-  const id = texte(b.id) || texte(b.loyaltyCustomerId);
+  const id = texte(b.id) || texte(b.loyaltyCustomerId) || texte(b.providerId);
   if (!id) return null;
+  // FIMIO renvoie TOUJOURS les deux soldes (format Deliverect) : celui du mode inutilisé est à 0.
+  // C'est une cagnotte seulement quand il n'y a pas de points mais de l'argent.
+  const points = nombre(objet(b.points).balance);
   const cash = nombre(objet(b.cash).balanceAmount);
-  const points = nombre(objet(b.points).balance) ?? 0;
+  const cagnotte = (points === null && cash !== null) || (points === 0 && (cash ?? 0) > 0);
   return {
     id,
     prenom: texte(b.firstName).slice(0, 40),
-    mode: cash !== null ? "cagnotte" : "points",
-    solde: Math.max(0, cash ?? points),
+    mode: cagnotte ? "cagnotte" : "points",
+    solde: Math.max(0, cagnotte ? (cash ?? 0) : (points ?? 0)),
   };
 }
 
@@ -69,14 +72,18 @@ export function valeurScan(brut: string): string | null {
   return null;
 }
 
+/**
+ * Les récompenses de FIMIO : un tableau nu de { programId, title, cost } (format Deliverect).
+ * L'ancienne forme { programs: [{ id, name, pointsCost }] } reste lue.
+ */
 export function lireRecompenses(brut: unknown): RecompenseClub[] {
-  const liste = objet(brut).programs;
+  const liste = Array.isArray(brut) ? brut : objet(brut).programs;
   if (!Array.isArray(liste)) return [];
   return liste
     .map((p) => {
       const o = objet(p);
-      const cout = nombre(o.pointsCost) ?? nombre(o.points);
-      return { id: texte(o.id), nom: texte(o.name), cout: cout ?? -1 };
+      const cout = nombre(o.cost) ?? nombre(o.pointsCost) ?? nombre(o.points);
+      return { id: texte(o.programId) || texte(o.id), nom: texte(o.title) || texte(o.name), cout: cout ?? -1 };
     })
     .filter((r) => r.id && r.nom && r.cout >= 0)
     .sort((a, b) => a.cout - b.cout);
