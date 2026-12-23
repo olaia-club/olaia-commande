@@ -54,7 +54,10 @@ export default function Merci() {
       <div className="flex min-h-0 flex-1">
         <section className="flex flex-1 flex-col justify-center px-16">
           <Image src="/brand/olaia-logo-marron.svg" alt="Olaía" width={151} height={60} className="h-[60px] w-auto self-start" />
-          <h1 className="borne-monte mt-10 font-serif text-[88px] leading-[0.95]">{prenom ? `Merci ${prenom} !` : "Merci !"}</h1>
+          <p className="borne-monte mt-10 text-sm font-medium tracking-[0.14em] text-marron-doux uppercase">C&apos;est parti, on s&apos;en occupe</p>
+          <h1 className="borne-monte mt-3 font-serif text-[88px] leading-[0.95] font-light tracking-[-0.025em]">
+            Merci{prenom ? <> <em>{prenom}</em></> : null}&nbsp;!
+          </h1>
           <p className="mt-5 max-w-[560px] text-2xl leading-snug text-marron-doux">
             {fin.mode === "sur-place" ? "Installe-toi, on t'appelle au comptoir dès que c'est prêt." : "On t'appelle au comptoir dès que c'est prêt, à emporter."}
           </p>
@@ -66,7 +69,7 @@ export default function Merci() {
             <button
               type="button"
               onClick={nouvelle}
-              className="flex h-[84px] items-center rounded-none bg-marron px-12 text-xl font-semibold text-papier active:bg-marron-fonce"
+              className="flex h-[84px] items-center rounded-none bg-marron px-12 text-lg font-medium uppercase tracking-[0.14em] text-papier active:bg-marron-fonce"
             >
               Nouvelle commande
             </button>

@@ -13,6 +13,7 @@
   --color-marron-fonce: #3f1707;
   --color-marron-doux: #7a5444;
   --color-trait: rgb(84 31 9 / 0.16);
+  --color-accent: #d9b89a; /* sable du site, accents sur chocolat */
 
   /* Statuts du Club (cartes façon Wallet) */
   --color-statut-sable: #cfaa80;
@@ -71,28 +72,23 @@
 /* « Avec ça ? » : la bande monte depuis le bas. */
 @keyframes borne-monte {
   from {
-    transform: translate3d(0, 24px, 0);
+    transform: translate3d(0, 40px, 0);
     opacity: 0;
   }
 }
 .borne-monte {
-  animation: borne-monte 220ms ease-out;
+  animation: borne-monte 900ms var(--ease-olaia, ease-out) both;
 }
-/* Total, quantités, numéro : un petit rebond quand la valeur change. */
+/* Total, quantités : la nouvelle valeur monte doucement, sans rebond (comme le site). */
 @keyframes borne-pop {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.18);
-  }
-  100% {
-    transform: scale(1);
+  from {
+    transform: translate3d(0, 0.35em, 0);
+    opacity: 0;
   }
 }
 .borne-pop {
   display: inline-block;
-  animation: borne-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: borne-pop 600ms var(--ease-olaia, ease-out);
 }
 /* Nouvelle ligne dans « Ta commande » : elle glisse depuis la droite. */
 @keyframes borne-arrive {
@@ -102,24 +98,17 @@
   }
 }
 .borne-arrive {
-  animation: borne-arrive 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: borne-arrive 700ms var(--ease-olaia, ease-out);
 }
-/* Écran de fin : le numéro arrive en grand. */
+/* Écran de fin : le numéro monte avec un fondu. */
 @keyframes borne-tampon {
-  0% {
-    transform: scale(0.4) rotate(-8deg);
+  from {
+    transform: translate3d(0, 48px, 0);
     opacity: 0;
-  }
-  60% {
-    transform: scale(1.08) rotate(2deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(0);
   }
 }
 .borne-tampon {
-  animation: borne-tampon 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 150ms both;
+  animation: borne-tampon 1.2s var(--ease-olaia, ease-out) 150ms both;
 }
 /* Écran de fin : confettis aux couleurs Olaía. */
 @keyframes borne-confetti {
@@ -136,7 +125,7 @@
   }
 }
 .borne-confetti {
-  animation: borne-confetti var(--duree, 2.6s) cubic-bezier(0.25, 0.6, 0.45, 1) var(--delai, 0s) both;
+  animation: borne-confetti var(--duree, 2.6s) cubic-bezier(0.16, 1, 0.3, 1) var(--delai, 0s) both;
 }
 @media (prefers-reduced-motion: reduce) {
   .borne-derive,

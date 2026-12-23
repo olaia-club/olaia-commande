@@ -30,7 +30,7 @@ export function PanierBorne({ clubConfigure }: { clubConfigure: boolean }) {
         <Entete />
         <div className="flex flex-1 flex-col items-center justify-center gap-6">
           <h1 className="font-serif text-6xl">Ta commande est vide</h1>
-          <Link href="/borne/carte" className="flex h-[72px] items-center rounded-none bg-marron px-10 text-xl font-semibold text-papier">
+          <Link href="/borne/carte" className="flex h-[72px] items-center rounded-none bg-marron px-10 text-lg font-medium uppercase tracking-[0.14em] text-papier">
             Voir la carte
           </Link>
         </div>

@@ -50,7 +50,7 @@ export type Proposition = { type: TypeProduit; titre: string; plats: Plat[] };
 const TITRES: Record<TypeProduit, string> = {
   douceur: "Une petite douceur avec ?",
   boisson: "Et pour boire ?",
-  sale: "Un petit quelque chose à manger ?",
+  sale: "Encore un petit creux ?",
 };
 
 function candidats(catalogue: Catalogue, type: TypeProduit, dejaPris: Set<string>, max: number): Plat[] {

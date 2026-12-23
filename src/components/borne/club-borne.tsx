@@ -173,7 +173,7 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
               type="button"
               disabled={chiffres.length !== 10 || enCours}
               onClick={() => demarrer(async () => suite(await chercherMembre(chiffres), "numero"))}
-              className="mt-6 flex h-[76px] w-full items-center justify-center rounded-none bg-marron text-xl font-semibold text-papier active:bg-marron-fonce disabled:opacity-35"
+              className="mt-6 flex h-[76px] w-full items-center justify-center rounded-none bg-marron text-lg font-medium uppercase tracking-[0.14em] text-papier active:bg-marron-fonce disabled:opacity-35"
             >
               {enCours ? "Recherche de ta carte…" : "Retrouver ma carte"}
             </button>
@@ -225,14 +225,14 @@ export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => 
               <button
                 type="button"
                 onClick={() => setEtape({ nom: "numero" })}
-                className="flex h-[76px] items-center rounded-none border-2 border-trait px-8 text-lg font-semibold active:bg-sable"
+                className="flex h-[76px] items-center rounded-none border-2 border-trait px-8 text-lg font-medium uppercase tracking-[0.14em] active:bg-sable"
               >
                 Changer de numéro
               </button>
               <button
                 type="submit"
                 disabled={!prenom.trim() || enCours}
-                className="flex h-[76px] flex-1 items-center justify-center rounded-none bg-marron text-xl font-semibold text-papier active:bg-marron-fonce disabled:opacity-35"
+                className="flex h-[76px] flex-1 items-center justify-center rounded-none bg-marron text-lg font-medium uppercase tracking-[0.14em] text-papier active:bg-marron-fonce disabled:opacity-35"
               >
                 {enCours ? "Création…" : "Créer ma carte"}
               </button>
@@ -362,7 +362,7 @@ function CarteMembre({
       <button
         type="button"
         onClick={valider}
-        className="mt-6 flex h-[76px] w-full items-center justify-center rounded-none bg-marron text-xl font-semibold text-papier active:bg-marron-fonce"
+        className="mt-6 flex h-[76px] w-full items-center justify-center rounded-none bg-marron text-lg font-medium uppercase tracking-[0.14em] text-papier active:bg-marron-fonce"
       >
         Continuer ma commande
       </button>

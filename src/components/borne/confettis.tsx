@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
-// Couleurs de la charte : marron, sable, statuts du Club (doré, sable, écume).
-const COULEURS = ["#541f09", "#cfaa80", "#d5ae52", "#e5d9cb", "#7a5444", "#c9cdd2"];
+// Couleurs du site : chocolat, sable, clay, tuiles beiges, doré du Club.
+const COULEURS = ["#4a2616", "#d9b89a", "#541f09", "#e6dacb", "#d5ae52", "#7a5444"];
 const NOMBRE = 42;
 
 // Pseudo-aléatoire fixe : mêmes confettis au rendu serveur et client.

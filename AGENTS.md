@@ -13,5 +13,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Le propriétaire écrit en français : textes de l'interface, commentaires et messages de commit en français.
 - Ne jamais simuler une intégration Zelty ou FIMIO qui n'est pas confirmée : afficher l'état réel (non configuré, en attente) plutôt que des données inventées.
 - Zelty fait autorité sur la carte, les prix et les ruptures. Pas d'écran cuisine maison : c'est le KDS Zelty.
-- Charte : tokens dans `src/app/globals.css`. Newsreader seulement pour les titres, DM Sans pour le reste. Fond crème, jamais blanc pur sauf en inverse.
+- Charte : tokens dans `src/app/globals.css`. Appli iPad (`.borne`) : charte du site internet depuis le 23 déc. 2026 (crème #F3EADB, chocolat #4A2616, Newsreader pour les titres, IBM Plex Mono pour le reste, boutons à angles droits, animations douces sans rebond). Back-office : Newsreader pour les titres, DM Sans pour le reste. Jamais de blanc pur sauf en inverse.
 - La maquette de référence est liée dans le README.
