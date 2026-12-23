@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { pointsPour } from "@/lib/vente/points";
 import type { Proposition } from "@/lib/vente/suggestions";
 import type { Plat } from "@/lib/zelty/lecture";
 
@@ -19,11 +20,14 @@ export function AvecCa({
   ajouter,
   nonMerci,
   fermer,
+  club = false,
 }: {
   proposition: Proposition;
   ajouter: (p: Plat) => void;
   nonMerci: () => void;
   fermer: () => void;
+  /** Club relié à FIMIO : on montre les points à gagner plutôt que le prix. */
+  club?: boolean;
 }) {
   const [ajoutes, setAjoutes] = useState<string[]>([]);
 
@@ -59,8 +63,8 @@ export function AvecCa({
                 >
                   <PhotoPlat src={p.photo} alt="" className="aspect-square w-full rounded-xl" />
                   <span className="line-clamp-2 block min-h-[2lh] font-serif text-2xl leading-tight">{p.nom}</span>
-                  {/* Le prix reste lisible mais discret : le bouton parle d'envie, pas d'argent. */}
-                  <span className="-mt-1 block text-sm text-marron-doux">{prix(p.prix)} €</span>
+                  {/* Ce qu'on gagne d'abord ; le prix reste lisible mais discret. */}
+                  <Gain plat={p} club={club} />
                   <span className="flex h-12 w-full items-center justify-center bg-marron text-lg font-medium uppercase tracking-[0.14em] text-papier">{pris ? "Ajouté ✓" : "Je prends"}</span>
                 </button>
               </li>
@@ -80,7 +84,32 @@ export function AvecCa({
 }
 
 /** Dans le panier, avant de valider : la même idée, posée dans la liste. */
-export function PetitPlus({ proposition, ajouter, nonMerci }: { proposition: Proposition; ajouter: (p: Plat) => void; nonMerci: () => void }) {
+/** Les points Club à gagner (s'il y en a), puis le prix en petit. */
+function Gain({ plat, club }: { plat: Plat; club: boolean }) {
+  const points = club ? pointsPour(plat.prix) : 0;
+  return (
+    <span className="-mt-1 flex flex-col items-center gap-1">
+      {points > 0 && (
+        <span className="rounded-full bg-sable px-3 py-1 text-base font-semibold">
+          + {points} point{points > 1 ? "s" : ""} Club
+        </span>
+      )}
+      <span className="text-sm text-marron-doux">{prix(plat.prix)} €</span>
+    </span>
+  );
+}
+
+export function PetitPlus({
+  proposition,
+  ajouter,
+  nonMerci,
+  club = false,
+}: {
+  proposition: Proposition;
+  ajouter: (p: Plat) => void;
+  nonMerci: () => void;
+  club?: boolean;
+}) {
   return (
     <section aria-label={proposition.titre} className="mt-2 rounded-[28px] bg-sable/60 p-5">
       <div className="flex items-center justify-between">
@@ -92,11 +121,14 @@ export function PetitPlus({ proposition, ajouter, nonMerci }: { proposition: Pro
       <ul className="mt-3 grid grid-cols-3 gap-3">
         {proposition.plats.map((p) => (
           <li key={p.id}>
-            <button type="button" onClick={() => ajouter(p)} className="flex h-[84px] w-full items-center gap-3 rounded-2xl bg-papier p-2 pr-3 text-left active:bg-creme">
+            <button type="button" onClick={() => ajouter(p)} className="flex min-h-[84px] w-full items-center gap-3 rounded-2xl bg-papier p-2 pr-3 text-left active:bg-creme">
               <PhotoPlat src={p.photo} alt="" className="size-[68px] shrink-0 rounded-xl" />
               <span className="min-w-0 flex-1">
                 <span className="line-clamp-2 block font-serif text-xl leading-tight">{p.nom}</span>
-                <span className="mt-0.5 block text-base font-semibold">+ {prix(p.prix)} €</span>
+                <span className="mt-0.5 block text-base font-semibold">
+                  {club && pointsPour(p.prix) > 0 ? `+ ${pointsPour(p.prix)} point${pointsPour(p.prix) > 1 ? "s" : ""} Club` : `${prix(p.prix)} €`}
+                </span>
+                {club && pointsPour(p.prix) > 0 && <span className="block text-sm text-marron-doux">{prix(p.prix)} €</span>}
               </span>
             </button>
           </li>
