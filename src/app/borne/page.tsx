@@ -4,19 +4,21 @@ import Link from "next/link";
 import { OffreAccueil } from "@/components/borne/offre-accueil";
 import { lireOffres, lireReglages, sansBloquer } from "@/lib/back-office/lecture";
 import { REGLAGES_PAR_DEFAUT } from "@/lib/back-office/types";
+import { clubConfigure } from "@/lib/fimio/club";
 
 /**
  * Accueil de l'appli iPad, en boucle quand personne ne commande. La vidéo
  * d'Olaía se règle dans le back-office (ou NEXT_PUBLIC_BORNE_VIDEO) ; sans
  * elle, la photo surf de la charte, qui avance lentement. L'offre du moment,
- * saisie dans le back-office, s'affiche au-dessus du bouton.
+ * saisie dans le back-office, s'affiche au-dessus du bouton. « Commander » propose
+ * d'abord le Club (numéro FIMIO), quand FIMIO est relié.
  */
 export default async function AccueilBorne() {
   const [reglages, offres] = await Promise.all([sansBloquer(lireReglages, REGLAGES_PAR_DEFAUT), sansBloquer(lireOffres, [])]);
   const video = reglages.videoAccueil || process.env.NEXT_PUBLIC_BORNE_VIDEO;
 
   return (
-    <Link href="/borne/carte" className="relative block flex-1 overflow-hidden bg-marron-fonce text-papier" aria-label="Touche l'écran pour commander">
+    <Link href={clubConfigure() ? "/borne/club" : "/borne/carte"} className="relative block flex-1 overflow-hidden bg-marron-fonce text-papier" aria-label="Touche l'écran pour commander">
       {video ? (
         <video className="absolute inset-0 size-full object-cover" src={video} poster="/borne/accueil-surf.jpg" autoPlay muted loop playsInline />
       ) : (

@@ -86,7 +86,11 @@ type Etape =
   | { nom: "membre"; membre: MembreClub; recompenses: RecompenseClub[]; nouveau: boolean; qrWallet: string | null; carteParSms: boolean }
   | { nom: "indisponible"; message: string };
 
-function FenetreClub({ fermer, valider }: { fermer: () => void; valider: (m: MembreClub) => void }) {
+/**
+ * Fenêtre du Club. `debut` : proposée juste après « Commander », avec
+ * « Continuer sans le Club » bien visible ; fermer mène alors à la carte.
+ */
+export function FenetreClub({ fermer, valider, debut = false }: { fermer: () => void; valider: (m: MembreClub) => void; debut?: boolean }) {
   const [chiffres, setChiffres] = useState("");
   const [prenom, setPrenom] = useState("");
   const [sms, setSms] = useState(false);
@@ -101,12 +105,12 @@ function FenetreClub({ fermer, valider }: { fermer: () => void; valider: (m: Mem
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-marron-fonce/40 backdrop-blur-[2px]" onClick={fermer}>
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-marron-fonce/40 backdrop-blur-[2px]" onClick={debut ? undefined : fermer}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="club-titre"
-        className="relative flex w-[620px] flex-col items-center rounded-[32px] bg-papier px-12 pt-12 pb-10 text-center"
+        className={`relative flex w-[620px] flex-col items-center rounded-[32px] bg-papier px-12 text-center ${debut ? "pt-6 pb-4" : "pt-12 pb-10"}`}
         onClick={(e) => e.stopPropagation()}
       >
         <button type="button" onClick={fermer} aria-label="Fermer" className="absolute top-5 right-5 flex size-14 items-center justify-center rounded-full text-3xl active:bg-sable">
@@ -115,9 +119,10 @@ function FenetreClub({ fermer, valider }: { fermer: () => void; valider: (m: Mem
 
         {(etape.nom === "numero" || etape.nom === "scan") && (
           <>
-            <h2 id="club-titre" className="font-serif text-5xl leading-tight">
-              Club Olaía
+            <h2 id="club-titre" className={`font-serif leading-tight ${debut ? "text-[44px]" : "text-5xl"}`}>
+              {debut ? "Tu as la carte Club ?" : "Club Olaía"}
             </h2>
+            {debut && <p className="mt-1 text-lg text-marron-doux">Ton numéro, et ta commande te rapporte des points.</p>}
             <div role="tablist" aria-label="Comment retrouver ta carte" className="mt-5 grid w-full grid-cols-2 rounded-full bg-creme p-1.5">
               {(
                 [
@@ -173,6 +178,12 @@ function FenetreClub({ fermer, valider }: { fermer: () => void; valider: (m: Mem
               {enCours ? "Recherche de ta carte…" : "Retrouver ma carte"}
             </button>
           </>
+        )}
+
+        {debut && (etape.nom === "numero" || etape.nom === "scan") && (
+          <button type="button" onClick={fermer} className="mt-2 flex h-12 items-center px-6 text-lg font-semibold text-marron-doux underline underline-offset-4 active:text-marron">
+            Continuer sans le Club
+          </button>
         )}
 
         {etape.nom === "inscription" && (
